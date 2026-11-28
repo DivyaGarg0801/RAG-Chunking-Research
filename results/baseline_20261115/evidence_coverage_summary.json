@@ -1,0 +1,86 @@
+{
+  "run_id": "20261115T113239215880Z",
+  "analysis_method": "merged_character_interval_coverage",
+  "strategies": [
+    {
+      "strategy": "fixed_size",
+      "evidence_passages": 26,
+      "average_union_evidence_coverage": 1.0,
+      "minimum_union_evidence_coverage": 1.0,
+      "maximum_union_evidence_coverage": 1.0,
+      "average_max_single_chunk_coverage": 0.9844301063255312,
+      "average_relevant_chunks_per_evidence": 1.4230769230769231,
+      "single_chunk_containment_count": 23,
+      "single_chunk_containment_rate": 0.8846153846153846,
+      "fully_covered_passage_count": 26,
+      "fully_covered_passage_rate": 1.0,
+      "average_minimum_chunks_needed": 1.1153846153846154,
+      "passages_with_coverage_gaps": 0
+    },
+    {
+      "strategy": "recursive",
+      "evidence_passages": 26,
+      "average_union_evidence_coverage": 1.0,
+      "minimum_union_evidence_coverage": 1.0,
+      "maximum_union_evidence_coverage": 1.0,
+      "average_max_single_chunk_coverage": 0.9778604164197384,
+      "average_relevant_chunks_per_evidence": 1.0769230769230769,
+      "single_chunk_containment_count": 24,
+      "single_chunk_containment_rate": 0.9230769230769231,
+      "fully_covered_passage_count": 26,
+      "fully_covered_passage_rate": 1.0,
+      "average_minimum_chunks_needed": 1.0769230769230769,
+      "passages_with_coverage_gaps": 0
+    },
+    {
+      "strategy": "semantic",
+      "evidence_passages": 26,
+      "average_union_evidence_coverage": 1.0,
+      "minimum_union_evidence_coverage": 1.0,
+      "maximum_union_evidence_coverage": 1.0,
+      "average_max_single_chunk_coverage": 0.5771370876047255,
+      "average_relevant_chunks_per_evidence": 2.923076923076923,
+      "single_chunk_containment_count": 3,
+      "single_chunk_containment_rate": 0.11538461538461539,
+      "fully_covered_passage_count": 26,
+      "fully_covered_passage_rate": 1.0,
+      "average_minimum_chunks_needed": 2.923076923076923,
+      "passages_with_coverage_gaps": 0
+    },
+    {
+      "strategy": "structure",
+      "evidence_passages": 26,
+      "average_union_evidence_coverage": 1.0,
+      "minimum_union_evidence_coverage": 1.0,
+      "maximum_union_evidence_coverage": 1.0,
+      "average_max_single_chunk_coverage": 1.0,
+      "average_relevant_chunks_per_evidence": 1,
+      "single_chunk_containment_count": 26,
+      "single_chunk_containment_rate": 1.0,
+      "fully_covered_passage_count": 26,
+      "fully_covered_passage_rate": 1.0,
+      "average_minimum_chunks_needed": 1,
+      "passages_with_coverage_gaps": 0
+    },
+    {
+      "strategy": "logical_unit",
+      "evidence_passages": 26,
+      "average_union_evidence_coverage": 1.0,
+      "minimum_union_evidence_coverage": 1.0,
+      "maximum_union_evidence_coverage": 1.0,
+      "average_max_single_chunk_coverage": 1.0,
+      "average_relevant_chunks_per_evidence": 1,
+      "single_chunk_containment_count": 26,
+      "single_chunk_containment_rate": 1.0,
+      "fully_covered_passage_count": 26,
+      "fully_covered_passage_rate": 1.0,
+      "average_minimum_chunks_needed": 1,
+      "passages_with_coverage_gaps": 0
+    }
+  ],
+  "metric_definitions": {
+    "union_evidence_coverage": "Unique evidence characters covered by all matching chunks for that passage.",
+    "single_chunk_containment": "Whether one matching chunk contains the complete evidence passage.",
+    "fully_covered_passage": "Whether the union of matching chunks covers 100 percent of the evidence passage."
+  }
+}

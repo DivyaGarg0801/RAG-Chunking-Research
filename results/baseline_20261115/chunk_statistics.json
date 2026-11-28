@@ -1,0 +1,255 @@
+{
+  "run_id": "20261115T113239215880Z",
+  "created_at_utc": "2026-11-15T11:32:39.216846+00:00",
+  "source": {
+    "source_pdf": "computer_networks_lab_manual.pdf",
+    "source_pdf_sha256": "0cc14569aeb7be478d80ed048ba25d5845a2dc0c3432e5b2fe4fc559d5de0126",
+    "page_count": 87,
+    "empty_page_numbers": [],
+    "page_separator": "\n",
+    "character_count": 78531,
+    "sha256": "ed166f1a01ca3d4b051cd99c62b69250bacf1fab5dadd23c4a5c9a02ec3d0f52"
+  },
+  "runtime_versions": {
+    "python": "3.13.14",
+    "PyMuPDF": "2.0",
+    "sentence-transformers": "5.2.0",
+    "transformers": "5.22.1",
+    "torch": "2.15.0",
+    "numpy": "2.5.4"
+  },
+  "statistics_definition": {
+    "chunk_length": "Python len(text), in Unicode code points",
+    "standard_deviation": "population standard deviation",
+    "empty_chunk": "chunk text is empty or contains only whitespace",
+    "exceeding_maximum": "length is strictly greater than configured maximum",
+    "total_characters": "sum of chunk lengths, including intentional overlap"
+  },
+  "maximum_size_policy": [
+    {
+      "strategy": "fixed_size",
+      "maximum_chunk_size_characters": 1000,
+      "status": "configured"
+    },
+    {
+      "strategy": "recursive",
+      "maximum_chunk_size_characters": 1000,
+      "status": "configured"
+    },
+    {
+      "strategy": "semantic",
+      "maximum_chunk_size_characters": 1000,
+      "status": "configured"
+    },
+    {
+      "strategy": "structure",
+      "maximum_chunk_size_characters": null,
+      "status": "unbounded"
+    },
+    {
+      "strategy": "logical_unit",
+      "maximum_chunk_size_characters": 1500,
+      "status": "configured"
+    }
+  ],
+  "strategies": [
+    {
+      "strategy": "fixed_size",
+      "status": "completed",
+      "configuration": {
+        "chunk_size": 1000,
+        "overlap": 150,
+        "maximum_chunk_size": 1000,
+        "configuration_source": "scripts/preview_fixed_size.py"
+      },
+      "strategy_metadata": null,
+      "statistics": {
+        "total_chunks": 93,
+        "average_chunk_length_characters": 992.8064516129032,
+        "median_chunk_length_characters": 1000,
+        "minimum_chunk_length_characters": 331,
+        "maximum_chunk_length_characters": 1000,
+        "population_standard_deviation_characters": 68.99809223862816,
+        "empty_or_whitespace_only_chunk_count": 0,
+        "total_characters_across_chunks": 92331,
+        "configured_maximum_chunk_size_characters": 1000,
+        "maximum_chunk_size_applicability": "configured",
+        "chunks_exceeding_maximum_count": 0,
+        "chunks_exceeding_maximum_percentage": 0.0,
+        "source_preservation": {
+          "status": "exact",
+          "method": "verify configured adjacent overlap, then remove it before joining",
+          "exact_reconstruction": true,
+          "overlap_matches": true,
+          "source_characters": 78531,
+          "reconstructed_characters": 78531
+        },
+        "chunking_time_seconds": 0.0005403999966802076
+      },
+      "error": null,
+      "chunk_data_file": "fixed_size_chunks.json"
+    },
+    {
+      "strategy": "recursive",
+      "status": "completed",
+      "configuration": {
+        "chunk_size": 1000,
+        "overlap": 0,
+        "maximum_chunk_size": 1000,
+        "configuration_source": "Required chunk_size set to the existing 1,000-character project baseline; overlap uses the API default of zero."
+      },
+      "strategy_metadata": null,
+      "statistics": {
+        "total_chunks": 98,
+        "average_chunk_length_characters": 801.3367346938776,
+        "median_chunk_length_characters": 877.5,
+        "minimum_chunk_length_characters": 144,
+        "maximum_chunk_length_characters": 998,
+        "population_standard_deviation_characters": 204.95643857119188,
+        "empty_or_whitespace_only_chunk_count": 0,
+        "total_characters_across_chunks": 78531,
+        "configured_maximum_chunk_size_characters": 1000,
+        "maximum_chunk_size_applicability": "configured",
+        "chunks_exceeding_maximum_count": 0,
+        "chunks_exceeding_maximum_percentage": 0.0,
+        "source_preservation": {
+          "status": "exact",
+          "method": "verify each recorded overlap, then remove it before joining",
+          "exact_reconstruction": true,
+          "overlap_matches": true,
+          "source_characters": 78531,
+          "reconstructed_characters": 78531
+        },
+        "chunking_time_seconds": 0.0700622000003932
+      },
+      "error": null,
+      "chunk_data_file": "recursive_chunks.json"
+    },
+    {
+      "strategy": "semantic",
+      "status": "completed",
+      "configuration": {
+        "chunk_size": 1000,
+        "similarity_threshold": 0.5,
+        "batch_size": 32,
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "device": "cpu",
+        "maximum_chunk_size": 1000,
+        "requested_model_revision": null,
+        "model_loading": "local cache only; offline mode",
+        "configuration_source": "semantic_chunk() API defaults"
+      },
+      "strategy_metadata": {
+        "strategy_name": "semantic",
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "similarity_method": "cosine_similarity",
+        "similarity_threshold": 0.5,
+        "maximum_chunk_size": 1000,
+        "batch_size": 32,
+        "device": "cpu",
+        "sentence_segmentation_approach": "rule_based_line_and_sentence_v1",
+        "original_segment_count": 1833,
+        "embedding_input_count": 1833,
+        "output_chunk_count": 1599,
+        "execution_time_seconds": 10.03839460000745,
+        "model_loaded_during_call": false,
+        "requested_model_revision": null,
+        "resolved_model_revision": null
+      },
+      "statistics": {
+        "total_chunks": 1599,
+        "average_chunk_length_characters": 49.112570356472794,
+        "median_chunk_length_characters": 38,
+        "minimum_chunk_length_characters": 2,
+        "maximum_chunk_length_characters": 332,
+        "population_standard_deviation_characters": 43.47235891435365,
+        "empty_or_whitespace_only_chunk_count": 0,
+        "total_characters_across_chunks": 78531,
+        "configured_maximum_chunk_size_characters": 1000,
+        "maximum_chunk_size_applicability": "configured",
+        "chunks_exceeding_maximum_count": 0,
+        "chunks_exceeding_maximum_percentage": 0.0,
+        "source_preservation": {
+          "status": "exact",
+          "method": "concatenate chunk text in output order",
+          "exact_reconstruction": true,
+          "source_characters": 78531,
+          "reconstructed_characters": 78531
+        },
+        "chunking_time_seconds": 19.299910600006115
+      },
+      "error": null,
+      "chunk_data_file": "semantic_chunks.json"
+    },
+    {
+      "strategy": "structure",
+      "status": "completed",
+      "configuration": {
+        "max_chunk_size": null,
+        "maximum_chunk_size": null,
+        "configuration_source": "structure_chunk() API default"
+      },
+      "strategy_metadata": null,
+      "statistics": {
+        "total_chunks": 51,
+        "average_chunk_length_characters": 1539.8235294117646,
+        "median_chunk_length_characters": 1237,
+        "minimum_chunk_length_characters": 14,
+        "maximum_chunk_length_characters": 5827,
+        "population_standard_deviation_characters": 1409.3411853420266,
+        "empty_or_whitespace_only_chunk_count": 0,
+        "total_characters_across_chunks": 78531,
+        "configured_maximum_chunk_size_characters": null,
+        "maximum_chunk_size_applicability": "not_applicable",
+        "chunks_exceeding_maximum_count": null,
+        "chunks_exceeding_maximum_percentage": null,
+        "source_preservation": {
+          "status": "exact",
+          "method": "concatenate chunk text in output order",
+          "exact_reconstruction": true,
+          "source_characters": 78531,
+          "reconstructed_characters": 78531
+        },
+        "chunking_time_seconds": 0.00913859999855049
+      },
+      "error": null,
+      "chunk_data_file": "structure_chunks.json"
+    },
+    {
+      "strategy": "logical_unit",
+      "status": "completed",
+      "configuration": {
+        "max_chunk_size": 1500,
+        "maximum_chunk_size": 1500,
+        "source_document": "computer_networks_lab_manual.pdf",
+        "page_break_offset_count": 86,
+        "configuration_source": "logical_unit_chunk() API default"
+      },
+      "strategy_metadata": null,
+      "statistics": {
+        "total_chunks": 70,
+        "average_chunk_length_characters": 1121.8714285714286,
+        "median_chunk_length_characters": 1350.5,
+        "minimum_chunk_length_characters": 3,
+        "maximum_chunk_length_characters": 1500,
+        "population_standard_deviation_characters": 463.14616395223817,
+        "empty_or_whitespace_only_chunk_count": 0,
+        "total_characters_across_chunks": 78531,
+        "configured_maximum_chunk_size_characters": 1500,
+        "maximum_chunk_size_applicability": "configured",
+        "chunks_exceeding_maximum_count": 0,
+        "chunks_exceeding_maximum_percentage": 0.0,
+        "source_preservation": {
+          "status": "exact",
+          "method": "concatenate chunk text in output order",
+          "exact_reconstruction": true,
+          "source_characters": 78531,
+          "reconstructed_characters": 78531
+        },
+        "chunking_time_seconds": 0.04912060000060592
+      },
+      "error": null,
+      "chunk_data_file": "logical_unit_chunks.json"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "run_id": "20261115T113239215880Z",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "metric": "greedy_normalized_coverage_dcg",
+  "description": "DCG based on marginal source-evidence characters, normalized by a greedy reference ranking.",
+  "normalization_note": "The greedy reference is a heuristic, not a guaranteed globally optimal ranking. Scores may exceed 1.",
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "strategies": {
+    "fixed_size": {
+      "question_count": 20,
+      "averages": {
+        "1": {
+          "mean_greedy_normalized_coverage_dcg": 0.7003838801487178,
+          "mean_greedy_reference_dcg": 0.9797591382231905
+        },
+        "3": {
+          "mean_greedy_normalized_coverage_dcg": 0.8784064151777484,
+          "mean_greedy_reference_dcg": 0.9925297001561066
+        },
+        "5": {
+          "mean_greedy_normalized_coverage_dcg": 0.8784064151777484,
+          "mean_greedy_reference_dcg": 0.9925297001561066
+        },
+        "10": {
+          "mean_greedy_normalized_coverage_dcg": 0.8784064151777484,
+          "mean_greedy_reference_dcg": 0.9925297001561066
+        }
+      }
+    },
+    "recursive": {
+      "question_count": 20,
+      "averages": {
+        "1": {
+          "mean_greedy_normalized_coverage_dcg": 0.7155555555555556,
+          "mean_greedy_reference_dcg": 0.9700654177817425
+        },
+        "3": {
+          "mean_greedy_normalized_coverage_dcg": 0.8312828505157028,
+          "mean_greedy_reference_dcg": 0.9889520363639722
+        },
+        "5": {
+          "mean_greedy_normalized_coverage_dcg": 0.8528166784193726,
+          "mean_greedy_reference_dcg": 0.9889520363639722
+        },
+        "10": {
+          "mean_greedy_normalized_coverage_dcg": 0.868589922258659,
+          "mean_greedy_reference_dcg": 0.9889520363639722
+        }
+      }
+    },
+    "semantic": {
+      "question_count": 20,
+      "averages": {
+        "1": {
+          "mean_greedy_normalized_coverage_dcg": 0.4139550264550265,
+          "mean_greedy_reference_dcg": 0.45416961820579216
+        },
+        "3": {
+          "mean_greedy_normalized_coverage_dcg": 0.37815190267494825,
+          "mean_greedy_reference_dcg": 0.7194922667574082
+        },
+        "5": {
+          "mean_greedy_normalized_coverage_dcg": 0.4067441428435702,
+          "mean_greedy_reference_dcg": 0.7575732751140689
+        },
+        "10": {
+          "mean_greedy_normalized_coverage_dcg": 0.45204840679657654,
+          "mean_greedy_reference_dcg": 0.7595775673952218
+        }
+      }
+    },
+    "structure": {
+      "question_count": 20,
+      "averages": {
+        "1": {
+          "mean_greedy_normalized_coverage_dcg": 0.7838926174496644,
+          "mean_greedy_reference_dcg": 0.9798
+        },
+        "3": {
+          "mean_greedy_normalized_coverage_dcg": 0.7958360646352018,
+          "mean_greedy_reference_dcg": 0.9925447810221435
+        },
+        "5": {
+          "mean_greedy_normalized_coverage_dcg": 0.8173698925388713,
+          "mean_greedy_reference_dcg": 0.9925447810221435
+        },
+        "10": {
+          "mean_greedy_normalized_coverage_dcg": 0.8173698925388713,
+          "mean_greedy_reference_dcg": 0.9925447810221435
+        }
+      }
+    },
+    "logical_unit": {
+      "question_count": 20,
+      "averages": {
+        "1": {
+          "mean_greedy_normalized_coverage_dcg": 0.7777128421687656,
+          "mean_greedy_reference_dcg": 0.9564467065868264
+        },
+        "3": {
+          "mean_greedy_normalized_coverage_dcg": 0.8055999669013291,
+          "mean_greedy_reference_dcg": 0.9839257752672254
+        },
+        "5": {
+          "mean_greedy_normalized_coverage_dcg": 0.8249426072630562,
+          "mean_greedy_reference_dcg": 0.9839257752672254
+        },
+        "10": {
+          "mean_greedy_normalized_coverage_dcg": 0.8249426072630562,
+          "mean_greedy_reference_dcg": 0.9839257752672254
+        }
+      }
+    }
+  }
+}

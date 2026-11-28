@@ -1,0 +1,47 @@
+{
+  "run_id": "20261115T113239215880Z",
+  "source_document": "computer_networks_lab_manual.pdf",
+  "dataset_name": "Computer Networks Lab Question and Evidence Dataset",
+  "dataset_version": "1.0",
+  "annotation_status": "draft",
+  "total_questions": 20,
+  "total_evidence_passages": 26,
+  "validated_evidence_passages": 26,
+  "failed_evidence_passages": 0,
+  "strategies": {
+    "fixed_size": {
+      "number_of_chunks": 93,
+      "evidence_passages_with_matching_chunks": 26,
+      "evidence_passages_without_matching_chunks": 0,
+      "output_file": "fixed_size_evidence_mapping.json"
+    },
+    "recursive": {
+      "number_of_chunks": 98,
+      "evidence_passages_with_matching_chunks": 26,
+      "evidence_passages_without_matching_chunks": 0,
+      "output_file": "recursive_evidence_mapping.json"
+    },
+    "semantic": {
+      "number_of_chunks": 1599,
+      "evidence_passages_with_matching_chunks": 26,
+      "evidence_passages_without_matching_chunks": 0,
+      "output_file": "semantic_evidence_mapping.json"
+    },
+    "structure": {
+      "number_of_chunks": 51,
+      "evidence_passages_with_matching_chunks": 26,
+      "evidence_passages_without_matching_chunks": 0,
+      "output_file": "structure_evidence_mapping.json"
+    },
+    "logical_unit": {
+      "number_of_chunks": 70,
+      "evidence_passages_with_matching_chunks": 26,
+      "evidence_passages_without_matching_chunks": 0,
+      "output_file": "logical_unit_evidence_mapping.json"
+    }
+  },
+  "metric_definition": {
+    "evidence_passage": "A manually reviewed source passage associated with a question.",
+    "mapping_status": "Each passage must map to exact source offsets and at least one source-preserving chunk."
+  }
+}
