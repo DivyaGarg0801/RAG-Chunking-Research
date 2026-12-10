@@ -35,8 +35,12 @@ Thumbs.db
 Desktop.ini
 
 # Original research source document (keep local; check redistribution rights)
-data/raw/computer_networks_lab_manual.pdf
-data
+/data/raw/
+/data/processed/
 
 # Generated experimental outputs
-experiments/results/
+/experiments/results/*
+!/experiments/results/.gitkeep
+
+# Curated publication-safe results
+!/results/

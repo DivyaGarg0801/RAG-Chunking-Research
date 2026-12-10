@@ -1,6 +1,37 @@
 # Project Status
 
-## Current milestone
+## Current status (2026-11-28)
+
+- Repository: `feature/evidence-to-chunk-mapping`
+- Research scope: an offline design and evaluation of experiment-level
+  logical-unit chunking against fixed-size, recursive, semantic, and
+  structure-based strategies. Hierarchical RAG and parent-aware retrieval are
+  outside the research scope.
+- Implemented: page-preserving extraction, conservative preprocessing, five
+  chunkers, exact source provenance, evidence mapping and coverage, local
+  embeddings, original-chunk cosine retrieval, and initial retrieval metric
+  auditing.
+- Auxiliary experiment: token-window generation and direct token-ID embedding
+  were added later for input-length and smaller-window diagnostics. They preserve
+  original chunk metadata, but are not part of the logical-unit algorithm and
+  have not been evaluated through window retrieval.
+- Authoritative baseline: run `20261115T113239215880Z`, using one laboratory
+  manual, 20 questions, 26 draft evidence passages, and
+  `sentence-transformers/all-MiniLM-L6-v2`.
+- Verified preliminary K=5 results show fixed-size Coverage/Hit/MRR of
+  98.25%/100%/87.50%, recursive 95.00%/95.00%/83.75%, semantic
+  44.56%/40.00%/66.42%, structure-based 85.00%/85.00%/81.25%, and
+  logical-unit-based 87.34%/85.00%/83.50%.
+- All strategies have 100% union evidence coverage in exact source-to-chunk
+  mapping, while only 88.46%, 92.31%, 11.54%, 100%, and 100% of passages are
+  respectively contained in a single chunk.
+- These values are preliminary and do not establish general superiority.
+- Full generated results remain local under `experiments/results/` and are
+  excluded from GitHub. A curated publication-safe baseline may be generated
+  under `results/baseline_20261115/` by
+  `scripts/create_publishable_baseline.py`.
+
+## Historical status at the logical-unit milestone (2026-11-15)
 
 Logical-unit-based chunking is implemented, previewed, and validated on the
 existing `feature/logical-unit-chunking` branch. The changes remain local,
