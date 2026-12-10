@@ -1,5 +1,65 @@
 # Project Status
 
+## IS Lab Manual evaluation run (Milestone 3 complete)
+
+- The approved IS-specific dataset contains 20 questions and 24 evidence
+  passages. Final dataset files:
+  `data/processed/is_lab_manual/evaluation/is_questions_final.json` and
+  `data/processed/is_lab_manual/evaluation/is_questions_final_with_line_numbers.json`.
+  The original IS draft files remain unchanged.
+- Existing annotation and audit implementations validated all 24 passages.
+  `scripts/validate_question_dataset.py` is empty and was not treated as a
+  working validator. The dataset's `annotation_status` remains `draft`, matching
+  the existing repository schema; the question/evidence content was approved
+  before Milestone 3 execution.
+- The separate run is saved under
+  `experiments/results/is_lab_manual_m3_source_verified/`. It uses
+  `data/processed/is_lab_manual/source_verified_pages.json`, containing 51
+  pages and 43,652 characters. This source adds only manually verified evidence
+  excerpts for printed pages 24, 28, and 32; it is not full-page OCR.
+  The original 42,423-character extraction artifact and all Milestone 1
+  outputs remain separate and unchanged. The source-corrected input was
+  necessary because the original text extraction omitted image-only evidence
+  needed for exact source-offset mapping.
+- Existing chunking implementations and parameters were reused. The new
+  source-verified run produced 52 fixed-size, 56 recursive, 974 semantic,
+  70 structure-based, and 34 logical-unit chunks. All five embedding
+  artifacts use `sentence-transformers/all-MiniLM-L6-v2`, have 384
+  dimensions, and passed the existing embedding validator.
+- Per-chunk text-length statistics (average, minimum, maximum characters):
+  fixed-size 986.58 / 302 / 1,000; recursive 779.50 / 80 / 997; semantic
+  44.82 / 3 / 339; structure-based 623.60 / 16 / 1,488; logical-unit
+  1,283.88 / 49 / 1,500.
+- All 24 evidence passages mapped successfully for each strategy. Retrieval
+  rankings were generated for all 20 questions at K=1, 3, 5, and 10.
+  Existing evidence coverage, Evidence Hit@K, MRR@K, nDCG@K, and
+  coverage-aware greedy-normalized DCG implementations were retained.
+  Union evidence coverage is 100% for every strategy. Single-chunk evidence
+  containment is 91.67% fixed-size, 87.50% recursive, 12.50% semantic,
+  87.50% structure-based, and 87.50% logical-unit.
+- Results are kept in separate `embeddings/`, `evidence_mapping/`,
+  `retrieval/`, `evidence_coverage/`, and `retrieval_metric_audit/`
+  directories under the IS run directory. The scripts were executed with
+  paths redirected in memory; no shared experiment implementation or
+  chunking algorithm was changed.
+- Validation: all 221 repository `unittest` tests passed with
+  `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`.
+  Independent output checks confirmed chunk/embedding text alignment,
+  384-dimensional finite vectors, 24 validated mappings per strategy, and
+  20 rankings with ten results per question and strategy.
+- Known limitation: manual transcription was limited to cited evidence
+  excerpts on pages 24, 28, and 32, not full-page OCR. The retrieval results
+  therefore describe this source-verified text artifact and should be
+  interpreted with that limitation.
+- During earlier annotation setup, the Computer Manual line-number file was
+  deterministically regenerated after an invocation used default paths. Its
+  current bytes match an isolated deterministic regeneration (SHA-256
+  `24c4379b24bd4862250431d59e39287c592df9bdc1efbeed3760b40b48f173a2`);
+  no pre-run hash exists, so its prior byte identity cannot be independently
+  proven. No later IS workflow used or wrote that file.
+- No commit or push was made. Await user review before any further evaluation
+  work.
+
 ## Current status (2026-11-28)
 
 - Repository: `feature/evidence-to-chunk-mapping`
