@@ -1,5 +1,42 @@
 # Project Status
 
+## Current status (2026-12-22)
+
+- Current branch: `feature/statistical-significance-tests`. The worktree was
+  clean before this status update; this update changes only this file.
+- Current experiment: the controlled four-manual run covers 80 questions and
+  90 annotated evidence passages: Computer Networks 20/26, Information Security
+  20/24, LICA 20/20, and VLSI Design 20/20.
+- The five chunkers, shared configuration, local embedding/retrieval run, and
+  inferential analysis are implemented. The run uses
+  `sentence-transformers/all-MiniLM-L6-v2` revision
+  `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, CPU execution, cosine retrieval,
+  and K values 1, 3, 5, and 10. Full local outputs are under
+  `experiments/results/controlled_four_manual/` and are Git-ignored.
+- Inferential tests are performed per manual, metric, and K, not as one pooled
+  test over all 80 questions. The Friedman, pairwise Wilcoxon, Holm-corrected,
+  and Kendall's W results are summarized in
+  `experiments/results/controlled_four_manual/inferential_statistical_summary.md`.
+  These results do not establish generalization or universal superiority.
+- README review is complete for `README.md` and
+  `results/baseline_20261115/README.md`. The root README distinguishes the
+  current controlled run from the historical one-manual baseline; the nested
+  README documents that baseline's settings and results.
+- Validation on this date: `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`
+  passed all 242 tests. README links and documented targets were checked, and
+  `git diff --check` passed. No experiment was rerun for the README/status
+  documentation updates.
+- Current `requirements.txt` pins PyMuPDF, Requests, Sentence Transformers,
+  and SciPy. It does not include pytest or Matplotlib; tests use `unittest`, and
+  Matplotlib is optional for the controlled runner's coverage plot.
+- Source PDFs, processed inputs, and full experiment outputs are local and
+  excluded from Git. A clean clone needs authorized source documents and the
+  required prepared local question/source artifacts before running the
+  controlled experiment.
+- Next step: review the inferential report and its limitations before deciding
+  on further annotation or evaluation work. Keep queries, relevance labels, and
+  configurations unchanged when interpreting strategy comparisons.
+
 ## Controlled four-manual experiment (2026-12-11)
 
 - Added `scripts/run_controlled_four_manual_experiment.py` and isolated outputs
@@ -17,12 +54,12 @@
 - All 20 questions and 26 CN, 24 IS, 20 LICA, and 20 VLSI evidence passages
   passed controlled dataset validation; all chunk runs passed reconstruction
   and size validation.
-- Added requirements entries for pytest and Matplotlib.
 - Final test verification: 221 tests and 87 subtests passed.
-- Final Git status has only `requirements.txt` and
-  `scripts/run_controlled_four_manual_experiment.py` modified or untracked.
-  Historical datasets and experiment directories were preserved. No commit or
-  push was made.
+- At that experiment's closeout, the recorded Git status listed
+  `requirements.txt` and `scripts/run_controlled_four_manual_experiment.py` as
+  local changes. This is a historical snapshot, not the current worktree
+  status. Historical datasets and experiment directories were preserved; no
+  commit or push was made.
 
 ## IS Lab Manual evaluation run (Milestone 3 complete)
 
@@ -114,7 +151,7 @@
   226 tests and 87 subtests. `git diff --check` passed. Await user review before any further evaluation
   work.
 
-## Current status (2026-11-28)
+## Historical status snapshot (2026-11-28)
 
 - Repository: `feature/evidence-to-chunk-mapping`
 - Research scope: an offline design and evaluation of experiment-level
@@ -512,4 +549,8 @@ The preview also contains extracted-text formatting artifacts, including separat
 
 ## Next recommended step
 
-Review the diagnostic report, then plan the next experiment around manually inspected boundary samples and retrieval evaluation. Do not select a threshold solely because it creates fewer chunks. Structure-based and logical-unit-based chunking remain pending.
+Review `experiments/results/controlled_four_manual/inferential_statistical_summary.md`
+and its limitations before planning further annotation or evaluation. Do not
+change queries, evidence labels, or configurations to favor a chunking strategy.
+Any future token-window retrieval comparison should remain a separately
+identified experiment; window-level retrieval has not yet been evaluated.
