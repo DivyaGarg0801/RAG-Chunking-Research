@@ -1,8 +1,13 @@
-# Curated Baseline Results: 20261115
+# Curated Historical Baseline Results: 20261115
 
 This directory contains publication-safe aggregate artifacts for baseline run
 `20261115T113239215880Z`. It does not contain extracted manual text, evidence
 passage text, or source-page text.
+
+This is the earlier, single-manual Computer Networks baseline, not the current
+controlled four-manual experiment. Current controlled-run configuration and
+execution instructions are in the [root README](../../README.md); its full
+Git-ignored outputs are under `experiments/results/controlled_four_manual/`.
 
 ## Dataset
 
@@ -14,6 +19,22 @@ passage text, or source-page text.
   `sentence-transformers/all-MiniLM-L6-v2`
 - Retrieval: cosine similarity
 - Top-K values: 1, 3, 5, 10
+
+## Chunking and retrieval configuration
+
+| Strategy | Baseline settings |
+|---|---|
+| Fixed-size | 1,000-character chunks, 150-character overlap |
+| Recursive | 1,000-character maximum, no overlap |
+| Semantic | Similarity threshold 0.5, 1,000-character maximum, batch size 32, CPU |
+| Structure-based | No configured maximum in this historical run |
+| Logical-unit-based | 1,500-character maximum |
+
+Retrieval used original physical chunk embeddings, cosine similarity, a
+0.10 chunk-relevance threshold, and a 0.50 evidence-hit threshold. The model
+revision was not pinned for this historical run. These settings differ from the
+later controlled four-manual run, which caps structure-based chunks at 1,500
+characters and pins a model revision.
 
 ## Preliminary findings
 
@@ -33,6 +54,7 @@ The original local retrieval artifacts report the following values at K=5:
 
 These are preliminary observations from one draft evaluation dataset. They do
 not establish general superiority or statistical significance.
+No inferential significance analysis was run for this one-manual baseline.
 
 ## Metric definitions
 
@@ -48,7 +70,7 @@ not establish general superiority or statistical significance.
   averaged over questions.
 - **nDCG@K:** Ranking quality computed with continuous graded evidence
   coverage.
-- **Coverage-aware greedy-normalized coverage DCG:** Marginal source-evidence
+- **GNCDCG@K (coverage-aware greedy-normalized DCG):** Marginal source-evidence
   gain under DCG, normalized by a greedy reference ranking. It is a heuristic
   ranking baseline and may exceed 1.
 
@@ -61,10 +83,9 @@ not establish general superiority or statistical significance.
 - `coverage_aware_metrics.json`: coverage-aware aggregate ranking audit
 - `comparison.csv`: compact baseline comparison
 
-The authoritative full local run remains under
-`experiments/results/` and is excluded from GitHub. Rebuild the curated
-directory with:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\create_publishable_baseline.py
-```
+The source artifacts for this baseline are under
+`experiments/results/` and are excluded from GitHub. The export utility is
+[`scripts/create_publishable_baseline.py`](../../scripts/create_publishable_baseline.py);
+it requires those source artifacts and refuses to run if this curated output
+directory already exists. The directory is already present in this checkout,
+so do not run the utility in place.

@@ -4,7 +4,7 @@ This project studies document chunking for retrieval-augmented generation
 (RAG) over college laboratory manuals. Its central research question is:
 
 > Does preserving a domain-specific logical unit—an entire experiment in a
-> CSE laboratory manual—improve retrieval compared with general-purpose
+> laboratory manual—improve retrieval compared with general-purpose
 > chunking strategies?
 
 This is an offline chunking-strategy design and evaluation project. It is not a
@@ -20,21 +20,23 @@ oversized experiments at useful text boundaries without losing source text.
 
 ## Compared Chunking Strategies
 
-The baseline compares five strategies on the same manual and annotated evidence:
+The current controlled experiment applies these five strategies to the same
+four manuals and their annotated evidence:
 
 1. **Fixed-size:** character-based chunks with configurable size and overlap.
-   The baseline uses 1,000 characters and 150 characters of overlap.
+   The controlled run uses 1,000 characters and 150 characters of overlap.
 2. **Recursive:** recursively splits on paragraph, line, sentence, word, then
-   character boundaries. The baseline uses 1,000 characters and no overlap.
+   character boundaries. The controlled run uses 1,000 characters and no
+   overlap.
 3. **Semantic:** uses sentence/line segmentation and local embedding similarity
-   to determine boundaries. The baseline uses
-   `sentence-transformers/all-MiniLM-L6-v2`, threshold 0.5, and a 1,000-character
-   maximum.
-4. **Structure-based:** detects headings and creates section-oriented chunks.
-   The authoritative baseline had no configured maximum for this strategy.
-5. **Logical-unit-based:** detects experiment appearances and groups the text
-   through the next experiment boundary. It uses a 1,500-character maximum and
-   no overlap.
+   to determine boundaries. The controlled run uses
+   `sentence-transformers/all-MiniLM-L6-v2`, cosine threshold 0.5, a
+   1,000-character maximum, and batch size 32.
+4. **Structure-based:** detects headings and creates section-oriented chunks,
+   with a 1,500-character maximum in the controlled run.
+5. **Proposed logical-unit-based:** detects experiment appearances and groups
+   the text through the next experiment boundary. It uses a 1,500-character
+   maximum and no overlap. It is a hypothesis to test, not an assumed winner.
 
 ## Logical-Unit Algorithm
 
@@ -62,64 +64,57 @@ perform parent expansion or context reconstruction.
 The detailed algorithm and limitations are in
 [docs/logical_unit_chunking.md](docs/logical_unit_chunking.md).
 
-## Verified Preliminary Baseline
+## Current Controlled Four-Manual Experiment
 
-The curated baseline is run `20261115T113239215880Z`. It uses one local
-Computer Networks laboratory manual, 20 questions, and 26 evidence passages.
-Annotations are marked draft. Retrieval uses
-`sentence-transformers/all-MiniLM-L6-v2`, cosine similarity, the original
-physical chunks, and K values 1, 3, 5, and 10.
+The controlled run covers four laboratory manuals:
 
-### Source-to-chunk mapping
+- Computer Networks: 20 questions and 26 evidence passages
+- Information Security: 20 questions and 24 evidence passages
+- Linear IC Applications (LICA): 20 questions and 20 evidence passages
+- VLSI Design: 20 questions and 20 evidence passages
 
-| Strategy | Chunks | Single-chunk evidence containment |
-|---|---:|---:|
-| Fixed-size | 93 | 88.46% |
-| Recursive | 98 | 92.31% |
-| Semantic | 1599 | 11.54% |
-| Structure-based | 51 | 100.00% |
-| Logical-unit-based | 70 | 100.00% |
+That is 80 questions and 90 annotated evidence passages total. Retrieval uses
+cosine similarity over the original physical chunks, with K = 1, 3, 5, and 10.
+The model is `sentence-transformers/all-MiniLM-L6-v2`, revision
+`1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, run locally on CPU. The chunk
+relevance threshold is 0.10 and the evidence-hit threshold is 0.50. The
+machine-readable configuration is saved at
+`experiments/results/controlled_four_manual/config/standardized_chunking_config.json`.
 
-All five strategies achieved 100% union coverage of the annotated evidence in
-the source-to-chunk mapping analysis.
+### Evaluation and statistical analysis
 
-### Original-chunk retrieval at K=5
+- Retrieval metrics are Evidence Coverage@K, Evidence Hit@K, MRR@K, nDCG@K,
+  and GNCDCG@K (coverage-aware greedy-normalized discounted cumulative gain).
+  Evidence Coverage@K is the mean proportion of evidence characters covered by
+  retrieved chunks; Evidence Hit@K is the proportion of questions with at least
+  50% of their evidence covered; MRR uses the first chunk with relevance at
+  least 0.10; nDCG uses graded evidence coverage. GNCDCG discounts marginal
+  evidence-character gain against a heuristic greedy reference and can exceed
+  1. Chunk statistics and evidence mapping/coverage are also recorded.
+- The inferential analysis uses a matched Friedman test per manual, metric, and
+  K; post-hoc paired Wilcoxon signed-rank tests when the corresponding raw
+  Friedman p-value is below 0.05; Holm corrections; and Kendall's W. Global
+  Holm correction covers 80 Friedman tests; pairwise Holm correction covers
+  the ten strategy pairs within each manual/metric/K group.
+- These are per-manual analyses of 20 questions each, not one pooled test over
+  all 80 questions. A pairwise result is confirmatory only if it passes its
+  within-group Holm correction and its Friedman group passes global Holm.
+  The output files are `inferential_friedman_results.csv`,
+  `inferential_wilcoxon_pairwise.csv`, and
+  `inferential_statistical_summary.md` under
+  `experiments/results/controlled_four_manual/`.
 
-| Strategy | Evidence Coverage@5 | Evidence Hit@5 | MRR@5 | nDCG@5 |
-|---|---:|---:|---:|---:|
-| Fixed-size | 98.25% | 100.00% | 87.50% | 86.20% |
-| Recursive | 95.00% | 95.00% | 83.75% | 85.18% |
-| Semantic | 44.56% | 40.00% | 66.42% | 40.62% |
-| Structure-based | 85.00% | 85.00% | 81.25% | 81.67% |
-| Logical-unit-based | 87.34% | 85.00% | 83.50% | 82.38% |
+These findings describe the observed datasets and do not establish universal
+superiority. The coverage-aware greedy reference is heuristic, not a guaranteed
+optimum.
 
-These are preliminary results from one source manual and a draft, small dataset.
-They do not establish that one strategy is generally superior or statistically
-significant. Source-to-chunk union coverage measures whether evidence exists in
-the generated chunks; retrieval-time coverage measures whether ranking returns
-that evidence.
+## Earlier One-Manual Baseline
 
-Publication-safe aggregate results are in
-[results/baseline_20261115/](results/baseline_20261115/). The full local run
-remains under the Git-ignored `experiments/results/`.
-
-## Evaluation Metrics
-
-- **Chunk statistics:** chunk count and character-length distribution.
-- **Single-chunk evidence containment:** whether one chunk contains an entire
-  annotated evidence passage.
-- **Union evidence coverage:** source-character evidence covered across all
-  chunks mapped to a passage.
-- **Evidence Coverage@K:** proportion of annotated evidence characters covered
-  by the top-K retrieved chunks, averaged over questions.
-- **Evidence Hit@K:** proportion of questions whose retrieved chunks cover at
-  least 50% of their annotated evidence.
-- **MRR@K:** reciprocal rank of the first retrieved chunk whose graded
-  relevance is at least 0.10, averaged over questions.
-- **nDCG@K:** ranking quality using graded evidence coverage.
-- **Coverage-aware ranking audit:** discounted marginal evidence-character gain
-  normalized against a greedy reference ranking. The greedy reference is
-  heuristic, not a guaranteed optimum.
+The curated baseline in [results/baseline_20261115/](results/baseline_20261115/)
+is a separate, earlier Computer Networks run with 20 questions and 26 draft
+evidence passages. Its settings and results are not those of the four-manual
+controlled experiment. See its [README](results/baseline_20261115/README.md)
+for the historical baseline metrics and files.
 
 ## Auxiliary Token-Window Experiment
 
@@ -138,7 +133,7 @@ these token-window embeddings. Window-level retrieval has not been evaluated.
 ```text
 RAG-Chunking-Research/
 ├── data/
-│   ├── raw/                     # Local source PDF; ignored
+│   ├── raw/                     # Local source PDFs; ignored
 │   └── processed/               # Local extraction and evaluation data; ignored
 ├── src/
 │   ├── ingestion/
@@ -166,14 +161,35 @@ py -3.13 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Place an authorized local copy of the manual at:
+For the one-manual preview, place an authorized local copy of the Computer
+Networks manual at:
 
 ```text
 data\raw\computer_networks_lab_manual.pdf
 ```
 
-The PDF and extracted text are excluded from Git. Do not redistribute them
-without permission.
+Source PDFs, extracted text, and processed evaluation data are excluded from
+Git. Do not redistribute source documents or extracted text without permission.
+
+The controlled run needs authorized copies of all four source manuals:
+
+```text
+data\raw\computer_networks_lab_manual.pdf
+data\raw\IS Lab Manual.pdf
+data\raw\LICA Lab Manual.pdf
+data\raw\VLSI Lab manual.pdf
+```
+
+It also reads prepared local question data for Computer Networks and
+Information Security at
+`data\processed\evaluation\questions_with_line_numbers.json` and
+`data\processed\is_lab_manual\evaluation\is_questions_final_with_line_numbers.json`.
+For Information Security, it also uses
+`data\processed\is_lab_manual\source_verified_pages.json`.
+The LICA and VLSI question/evidence specifications are currently defined in the
+controlled-run script. These local data files are not included in Git; follow
+[docs/question_dataset_guidelines.md](docs/question_dataset_guidelines.md) when
+preparing annotations.
 
 Run the unit tests:
 
@@ -181,26 +197,47 @@ Run the unit tests:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Reproduce the logical-unit preview:
+Run the logical-unit preview:
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.preview_logical
 ```
 
-The embedding, evidence mapping, coverage analysis, and original-chunk retrieval
-scripts are in `experiments/`. They use the run identifier and generated inputs
-described in the saved experiment artifacts. Generated full outputs are written
-under the ignored `experiments/results/` directory.
-
-Recreate the publication-safe aggregate results from the existing verified run:
+Run the controlled four-manual experiment from the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\create_publishable_baseline.py
+.\.venv\Scripts\python.exe scripts\run_controlled_four_manual_experiment.py
 ```
+
+This writes under `experiments/results/controlled_four_manual/` and overwrites
+same-named outputs there. Preserve existing results before rerunning.
+
+After a successful controlled run, calculate inferential statistics:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_inferential_statistical_analysis.py
+```
+
+The statistical script writes two CSV files and a summary Markdown file into
+the same result directory. The experiment's optional coverage plot uses
+Matplotlib, which is not pinned in `requirements.txt`; without it, the runner
+prints a warning and continues without the plot.
+
+To generate that optional PNG, install Matplotlib in the virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install matplotlib
+```
+
+The older baseline export utility,
+`scripts\create_publishable_baseline.py`, requires the full historical source
+run under `experiments/results/` and refuses to run if
+`results/baseline_20261115/` already exists.
 
 ## Limitations and Next Steps
 
-- The baseline uses one manual, 20 questions, and 26 draft evidence passages.
+- The earlier baseline uses one manual and draft annotations. The controlled
+  experiment covers four manuals, but has only 20 questions per manual.
 - Experiment-heading detection and subsection detection are heuristic.
 - Unrecognized or missing experiment headings may leave content in the preamble
   or unclassified unit.
@@ -210,10 +247,10 @@ Recreate the publication-safe aggregate results from the existing verified run:
   retrieval evaluates physical chunks rather than a separate window retrieval
   strategy.
 - The window embedding experiment has not been evaluated as a retrieval method.
-- No generalization or statistical-significance claims are supported.
+- Statistical tests describe the observed per-manual datasets; they do not
+  establish generalization to other manuals or a universally superior method.
 
-Next, review and validate the annotations, extend the evaluation set if
-appropriate, and evaluate all five strategies with unchanged queries, evidence,
-embedding model, retrieval configuration, and metrics. Keep any token-window
+Review the inferential results and limitations without changing queries,
+evidence, or configurations to favor a strategy. Keep any token-window
 comparison as a separately identified experiment rather than changing the
 logical-unit method.
