@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "proposal_only": true,
+  "connected_to_existing_runners": false,
+  "controlled_run_authorized": false,
+  "implementation_audit_head": "1fde931591e2505ba715338fa4f2b75ae7c5c769",
+  "shared_preprocessing": {
+    "function": "src.preprocessing.text_cleaner.clean_text",
+    "policy": "Extract page text with PyMuPDF; normalize CRLF/CR to LF; preserve nonblank line content; reduce repeated blank lines; trim outer blank lines; join cleaned pages with one LF.",
+    "page_separator": "\n",
+    "input_artifacts": {
+      "computer_networks": {
+        "path": "data/processed/extracted/extracted_pages.json",
+        "page_count": 87,
+        "character_count": 78531,
+        "text_sha256": "ed166f1a01ca3d4b051cd99c62b69250bacf1ab5dadd23c4a5c9a02ec3d0f52"
+      },
+      "is_lab_manual": {
+        "path": "data/processed/is_lab_manual/source_verified_pages.json",
+        "page_count": 51,
+        "character_count": 43652,
+        "text_sha256": "d6b3a928b2d9c7fbfefc6b3e8860f7212601208ff67ea4250cfd2fd5c145d3ff",
+        "note": "Contains manually transcribed evidence-only excerpts on extraction pages 24, 28, and 32; not full-page OCR replacements."
+      }
+    },
+    "source_text_is_expected_to_differ_between_manuals": true,
+    "must_verify_artifact_hash_before_run": true
+  },
+  "strategies": {
+    "fixed_size": {
+      "implementation": "src.chunking.fixed_size.fixed_size_chunk",
+      "parameters": {
+        "chunk_size": 1000,
+        "overlap": 150
+      },
+      "constraints": {
+        "maximum_chunk_size": 1000,
+        "minimum_chunk_size": null,
+        "page_break_is_hard_boundary": false
+      }
+    },
+    "recursive": {
+      "implementation": "src.chunking.recursive.recursive_chunk",
+      "parameters": {
+        "chunk_size": 1000,
+        "overlap": 0
+      },
+      "separator_order": [
+        "blank_line",
+        "newline",
+        "sentence_whitespace",
+        "whitespace",
+        "character_fallback"
+      ],
+      "constraints": {
+        "maximum_chunk_size": 1000,
+        "minimum_chunk_size": null,
+        "page_break_is_hard_boundary": false
+      }
+    },
+    "semantic": {
+      "implementation": "src.chunking.semantic.semantic_chunk",
+      "sentence_segmenter": "src.chunking.semantic.segment_text",
+      "parameters": {
+        "chunk_size": 1000,
+        "similarity_threshold": 0.5,
+        "batch_size": 32,
+        "device": "cpu",
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "implementation_invariants": {
+        "similarity_method": "cosine_similarity",
+        "overlap": 0
+      },
+      "model_loading": {
+        "function": "src.chunking.semantic.load_sentence_model",
+        "revision": null,
+        "revision_gate": "Before a controlled run, resolve and record one immutable model revision and use it for both manuals.",
+        "pass_loaded_model_as": "semantic_chunk.model"
+      },
+      "constraints": {
+        "maximum_chunk_size": 1000,
+        "minimum_chunk_size": null,
+        "page_break_is_hard_boundary": false
+      }
+    },
+    "structure": {
+      "implementation": "src.chunking.structure.structure_chunk",
+      "parameters": {
+        "max_chunk_size": 1500
+      },
+      "implementation_invariants": {
+        "heading_detector": "src.chunking.structure._detect_heading"
+      },
+      "constraints": {
+        "maximum_chunk_size": 1500,
+        "minimum_chunk_size": null,
+        "page_break_is_hard_boundary": false,
+        "unbounded_size_is_forbidden": true
+      }
+    },
+    "logical_unit": {
+      "implementation": "src.chunking.logical.logical_unit_chunk",
+      "parameters": {
+        "max_chunk_size": 1500
+      },
+      "implementation_invariants": {
+        "overlap": 0
+      },
+      "heading_detector": "src.chunking.logical._parse_experiment_heading",
+      "page_break_offsets": "Pass offsets from the selected PagePreservingText artifact for page provenance; do not use page breaks as forced chunk boundaries.",
+      "constraints": {
+        "maximum_chunk_size": 1500,
+        "minimum_chunk_size": null
+      }
+    }
+  },
+  "run_provenance_requirements": {
+    "record_git_commit": true,
+    "record_source_artifact_sha256": true,
+    "record_full_chunker_configuration": true,
+    "record_python_and_dependency_versions": true,
+    "record_resolved_semantic_model_revision": true,
+    "persist_sequential_unique_chunk_ids": true,
+    "persist_source_page_numbers_for_every_chunk": true,
+    "never_overwrite_existing_run_directory": true
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "audit_date": "2026-12-11",
+  "audit_scope": "Read-only implementation, configuration, source-text, and downstream artifact audit; proposal files only.",
+  "controlled_rerun_started": false,
+  "existing_artifacts_modified": false,
+  "git": {
+    "branch": "feature/is-lab-manual-chunking",
+    "head": "1fde931591e2505ba715338fa4f2b75ae7c5c769",
+    "status_before": [
+      "## feature/is-lab-manual-chunking",
+      " M docs/PROJECT_STATUS.md",
+      "A  experiments/run_bge_small_experiment.py",
+      "?? scripts/run_is_lab_milestone1.py"
+    ],
+    "preexisting_changes_preserved": true
+  },
+  "runs": {
+    "computer_networks": {
+      "run_id": "20261115T113239215880Z",
+      "run_created_at_utc": "2026-11-15T11:32:39.216846+00:00",
+      "source_artifact": "data/processed/extracted/extracted_pages.json",
+      "source_pdf": "data/raw/computer_networks_lab_manual.pdf",
+      "source_pdf_sha256": "0cc14569aeb7be478d80ed048ba25d5845a2dc0c3432e5b2fe4fc559d5de0126",
+      "source_pdf_hash_matches_saved_summary": true,
+      "source_pages": 87,
+      "source_characters": 78531,
+      "source_text_sha256": "ed166f1a01ca3d4b051cd99c62b69250bacf1ab5dadd23c4a5c9a02ec3d0f52",
+      "source_artifact_file_sha256": "c0e85d2657dd11b2612e2dac1fcb7b46ddcbd07684d018acbb4d033ca6c187ab",
+      "question_count": 20,
+      "evidence_passage_count": 26,
+      "chunk_counts": {
+        "fixed_size": 93,
+        "recursive": 98,
+        "semantic": 1599,
+        "structure": 51,
+        "logical_unit": 70
+      },
+      "source_reconstruction_all_strategies": true,
+      "mapping_evidence_normalized_matches": "26/26",
+      "mapping_page_references_valid": "26/26",
+      "mapped_chunk_spans_match": true,
+      "embedding_text_matches_chunk_json": true,
+      "ranking_positions_valid": true,
+      "chunk_ids": {
+        "fixed_size": "sequential",
+        "recursive": "missing; ordered list position used",
+        "semantic": "sequential",
+        "structure": "sequential",
+        "logical_unit": "sequential"
+      },
+      "chunk_page_metadata": {
+        "fixed_size": false,
+        "recursive": false,
+        "semantic": false,
+        "structure": false,
+        "logical_unit": true
+      }
+    },
+    "is_lab_manual_m3": {
+      "run_id": "is_lab_manual_m3_source_verified",
+      "source_artifact": "data/processed/is_lab_manual/source_verified_pages.json",
+      "source_pdf": "data/raw/IS Lab Manual.pdf",
+      "source_pdf_sha256_audit_value": "b88aa1819ca7726ec5e79fa823bd2d36b7a24cb58494027bf71be6b573d05bec",
+      "source_pdf_sha256_saved_in_run": false,
+      "source_pages": 51,
+      "source_characters": 43652,
+      "source_text_sha256": "d6b3a928b2d9c7fbfefc6b3e8860f7212601208ff67ea4250cfd2fd5c145d3ff",
+      "source_artifact_file_sha256": "bc5e11c2f75d607ea76d43f21adc3eb7165f1c165dd8c77ef8b90ce145407ad3",
+      "original_extraction_artifact": "data/processed/is_lab_manual/extracted_pages.json",
+      "original_extraction_characters": 42423,
+      "original_extraction_text_sha256": "7f9614246d1cce8ade0f8b522e2069f96abe0445307a4e1abf59d9da5b4a3193",
+      "source_verified_net_character_increase": 1229,
+      "changed_extraction_pages": [
+        {
+          "page": 24,
+          "original_characters": 42,
+          "source_verified_characters": 322,
+          "net_change": 280
+        },
+        {
+          "page": 28,
+          "original_characters": 25,
+          "source_verified_characters": 495,
+          "net_change": 470
+        },
+        {
+          "page": 32,
+          "original_characters": 42,
+          "source_verified_characters": 521,
+          "net_change": 479
+        }
+      ],
+      "question_count": 20,
+      "evidence_passage_count": 24,
+      "dataset_file": "data/processed/is_lab_manual/evaluation/is_questions_final_with_line_numbers.json",
+      "dataset_annotation_status": "draft",
+      "chunk_counts": {
+        "fixed_size": 52,
+        "recursive": 56,
+        "semantic": 974,
+        "structure": 70,
+        "logical_unit": 34
+      },
+      "source_reconstruction_all_strategies": true,
+      "mapping_evidence_normalized_matches": "24/24",
+      "mapping_page_references_valid": "24/24",
+      "mapped_chunk_spans_match": true,
+      "embedding_text_matches_chunk_json": true,
+      "ranking_positions_valid": true,
+      "chunk_ids": {
+        "fixed_size": "sequential",
+        "recursive": "sequential",
+        "semantic": "sequential",
+        "structure": "sequential",
+        "logical_unit": "sequential"
+      },
+      "chunk_page_metadata": {
+        "fixed_size": true,
+        "recursive": true,
+        "semantic": true,
+        "structure": true,
+        "logical_unit": true
+      }
+    }
+  },
+  "configuration_comparison": {
+    "fixed_size": {
+      "computer_networks": {
+        "chunk_size": 1000,
+        "overlap": 150
+      },
+      "is_lab_manual": {
+        "chunk_size": 1000,
+        "overlap": 150
+      },
+      "status": "IDENTICAL"
+    },
+    "recursive": {
+      "computer_networks": {
+        "chunk_size": 1000,
+        "overlap": 0
+      },
+      "is_lab_manual": {
+        "chunk_size": 1000,
+        "overlap": 0
+      },
+      "separator_hierarchy": [
+        "blank_line",
+        "newline",
+        "sentence_whitespace",
+        "whitespace",
+        "character_fallback"
+      ],
+      "status": "IDENTICAL"
+    },
+    "semantic": {
+      "computer_networks": {
+        "max_chunk_size": 1000,
+        "threshold": 0.5,
+        "batch_size": 32,
+        "device": "cpu",
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "segmenter": "rule_based_line_and_sentence_v1",
+        "model_revision": null
+      },
+      "is_lab_manual": {
+        "max_chunk_size": 1000,
+        "threshold": 0.5,
+        "batch_size": 32,
+        "device": "cpu",
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "segmenter": "rule_based_line_and_sentence_v1",
+        "model_revision": "not recorded"
+      },
+      "status": "IDENTICAL parameters by recorded model name; exact model weights NOT VERIFIED"
+    },
+    "structure": {
+      "computer_networks": {
+        "max_chunk_size": null,
+        "maximum_observed_chunk_characters": 5827
+      },
+      "is_lab_manual": {
+        "max_chunk_size": 1500,
+        "maximum_observed_chunk_characters": 1488
+      },
+      "status": "DIFFERENT; existing comparison is not controlled"
+    },
+    "logical_unit": {
+      "computer_networks": {
+        "max_chunk_size": 1500,
+        "overlap": 0
+      },
+      "is_lab_manual": {
+        "max_chunk_size": 1500,
+        "overlap": 0
+      },
+      "status": "IDENTICAL"
+    }
+  },
+  "implementation_provenance": {
+    "current_tree_uses_shared_module_per_strategy": true,
+    "historical_code_commit_recorded": false,
+    "computer_networks_combined_runner_retained": false,
+    "is_m3_runner_retained": false,
+    "is_milestone1_runner_uses_original_extraction_and_m1_output": true,
+    "computer_networks_run_created_before_current_preview_structure_commit": true,
+    "current_preview_structure_commit": "8930bf4b305661d52f989e12d25236f654c38f86",
+    "current_preview_structure_commit_date": "2026-11-17T18:21:05+05:30",
+    "computer_networks_run_date": "2026-11-15T11:32:39+00:00",
+    "exact_historical_implementation_revision": "NOT VERIFIED"
+  },
+  "retrieval_chain_validation": {
+    "embedding_chunk_text_matches_saved_chunks": true,
+    "mapping_offsets_align_under_existing_whitespace_normalization": true,
+    "mapping_chunk_spans_match": true,
+    "ranking_positions_within_chunk_count": true,
+    "run_ids_consistent_within_each_manual": true,
+    "source_hash_embedded_in_all_downstream_artifacts": false
+  },
+  "overall_findings": {
+    "same_current_algorithm_modules": true,
+    "same_historical_code_revision_proven": false,
+    "structure_configuration_matches": false,
+    "source_text_consistency_currently_verified": true,
+    "source_texts_identical_across_manuals": false,
+    "existing_structure_comparison_valid_as_controlled_comparison": false,
+    "controlled_rerun_readiness": "BLOCKED pending explicit shared configuration, code/model provenance, complete saved page and chunk IDs, and new isolated run."
+  },
+  "proposal_files": [
+    "experiments/controlled_cross_manual/IMPLEMENTATION_AUDIT.md",
+    "experiments/controlled_cross_manual/CONFIGURATION_COMPARISON.md",
+    "experiments/controlled_cross_manual/SOURCE_TEXT_INTEGRITY_AUDIT.md",
+    "experiments/controlled_cross_manual/config/standardized_chunking_config.json",
+    "experiments/controlled_cross_manual/CONTROLLED_EXPERIMENT_PLAN.md",
+    "experiments/controlled_cross_manual/VALIDATION_CHECKLIST.md",
+    "experiments/controlled_cross_manual/audit_summary.json"
+  ]
+}

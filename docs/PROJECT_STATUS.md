@@ -1,6 +1,157 @@
 # Project Status
 
-## Current status (2026-11-28)
+## Current status (2026-12-22)
+
+- Current branch: `feature/statistical-significance-tests`. The worktree was
+  clean before this status update; this update changes only this file.
+- Current experiment: the controlled four-manual run covers 80 questions and
+  90 annotated evidence passages: Computer Networks 20/26, Information Security
+  20/24, LICA 20/20, and VLSI Design 20/20.
+- The five chunkers, shared configuration, local embedding/retrieval run, and
+  inferential analysis are implemented. The run uses
+  `sentence-transformers/all-MiniLM-L6-v2` revision
+  `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, CPU execution, cosine retrieval,
+  and K values 1, 3, 5, and 10. Full local outputs are under
+  `experiments/results/controlled_four_manual/` and are Git-ignored.
+- Inferential tests are performed per manual, metric, and K, not as one pooled
+  test over all 80 questions. The Friedman, pairwise Wilcoxon, Holm-corrected,
+  and Kendall's W results are summarized in
+  `experiments/results/controlled_four_manual/inferential_statistical_summary.md`.
+  These results do not establish generalization or universal superiority.
+- README review is complete for `README.md` and
+  `results/baseline_20261115/README.md`. The root README distinguishes the
+  current controlled run from the historical one-manual baseline; the nested
+  README documents that baseline's settings and results.
+- Validation on this date: `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`
+  passed all 242 tests. README links and documented targets were checked, and
+  `git diff --check` passed. No experiment was rerun for the README/status
+  documentation updates.
+- Current `requirements.txt` pins PyMuPDF, Requests, Sentence Transformers,
+  and SciPy. It does not include pytest or Matplotlib; tests use `unittest`, and
+  Matplotlib is optional for the controlled runner's coverage plot.
+- Source PDFs, processed inputs, and full experiment outputs are local and
+  excluded from Git. A clean clone needs authorized source documents and the
+  required prepared local question/source artifacts before running the
+  controlled experiment.
+- Next step: review the inferential report and its limitations before deciding
+  on further annotation or evaluation work. Keep queries, relevance labels, and
+  configurations unchanged when interpreting strategy comparisons.
+
+## Controlled four-manual experiment (2026-12-11)
+
+- Added `scripts/run_controlled_four_manual_experiment.py` and isolated outputs
+  under `experiments/results/controlled_four_manual/`.
+- Processed 87-page Computer Networks, 51-page Information Security, 46-page
+  LICA, and 98-page VLSI manuals. The existing CN and IS datasets were
+  remapped to controlled source artifacts; LICA and VLSI contain 20 questions
+  and 20 evidence passages each.
+- Used the same local `sentence-transformers/all-MiniLM-L6-v2` model and
+  immutable revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` for semantic
+  chunking and retrieval embeddings.
+- Chunk counts: CN fixed/recursive/semantic/structure/logical =
+  93/98/1599/82/70; IS = 52/56/974/70/34; LICA = 51/55/1074/65/29;
+  VLSI = 70/72/1502/63/40.
+- All 20 questions and 26 CN, 24 IS, 20 LICA, and 20 VLSI evidence passages
+  passed controlled dataset validation; all chunk runs passed reconstruction
+  and size validation.
+- Final test verification: 221 tests and 87 subtests passed.
+- At that experiment's closeout, the recorded Git status listed
+  `requirements.txt` and `scripts/run_controlled_four_manual_experiment.py` as
+  local changes. This is a historical snapshot, not the current worktree
+  status. Historical datasets and experiment directories were preserved; no
+  commit or push was made.
+
+## IS Lab Manual evaluation run (Milestone 3 complete)
+
+- The approved IS-specific dataset contains 20 questions and 24 evidence
+  passages. Final dataset files:
+  `data/processed/is_lab_manual/evaluation/is_questions_final.json` and
+  `data/processed/is_lab_manual/evaluation/is_questions_final_with_line_numbers.json`.
+  The original IS draft files remain unchanged.
+- Existing annotation and audit implementations validated all 24 passages.
+  `scripts/validate_question_dataset.py` is empty and was not treated as a
+  working validator. The dataset's `annotation_status` remains `draft`, matching
+  the existing repository schema; the question/evidence content was approved
+  before Milestone 3 execution.
+- The separate run is saved under
+  `experiments/results/is_lab_manual_m3_source_verified/`. It uses
+  `data/processed/is_lab_manual/source_verified_pages.json`, containing 51
+  pages and 43,652 characters. This source adds only manually verified evidence
+  excerpts for printed pages 24, 28, and 32; it is not full-page OCR.
+  The original 42,423-character extraction artifact and all Milestone 1
+  outputs remain separate and unchanged. The source-corrected input was
+  necessary because the original text extraction omitted image-only evidence
+  needed for exact source-offset mapping.
+- Existing chunking implementations and parameters were reused. The new
+  source-verified run produced 52 fixed-size, 56 recursive, 974 semantic,
+  70 structure-based, and 34 logical-unit chunks. All five embedding
+  artifacts use `sentence-transformers/all-MiniLM-L6-v2`, have 384
+  dimensions, and passed the existing embedding validator.
+- Per-chunk text-length statistics (average, minimum, maximum characters):
+  fixed-size 986.58 / 302 / 1,000; recursive 779.50 / 80 / 997; semantic
+  44.82 / 3 / 339; structure-based 623.60 / 16 / 1,488; logical-unit
+  1,283.88 / 49 / 1,500.
+- All 24 evidence passages mapped successfully for each strategy. Retrieval
+  rankings were generated for all 20 questions at K=1, 3, 5, and 10.
+  Existing evidence coverage, Evidence Hit@K, MRR@K, nDCG@K, and
+  coverage-aware greedy-normalized DCG implementations were retained.
+  Union evidence coverage is 100% for every strategy. Single-chunk evidence
+  containment is 91.67% fixed-size, 87.50% recursive, 12.50% semantic,
+  87.50% structure-based, and 87.50% logical-unit.
+- Results are kept in separate `embeddings/`, `evidence_mapping/`,
+  `retrieval/`, `evidence_coverage/`, and `retrieval_metric_audit/`
+  directories under the IS run directory. The scripts were executed with
+  paths redirected in memory; no shared experiment implementation or
+  chunking algorithm was changed.
+- Validation: all 221 repository `unittest` tests passed with
+  `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`.
+  Independent output checks confirmed chunk/embedding text alignment,
+  384-dimensional finite vectors, 24 validated mappings per strategy, and
+  20 rankings with ten results per question and strategy.
+- Known limitation: manual transcription was limited to cited evidence
+  excerpts on pages 24, 28, and 32, not full-page OCR. The retrieval results
+  therefore describe this source-verified text artifact and should be
+  interpreted with that limitation.
+- During earlier annotation setup, the Computer Manual line-number file was
+  deterministically regenerated after an invocation used default paths. Its
+  current bytes match an isolated deterministic regeneration (SHA-256
+  `24c4379b24bd4862250431d59e39287c592df9bdc1efbeed3760b40b48f173a2`);
+  no pre-run hash exists, so its prior byte identity cannot be independently
+  proven. No later IS workflow used or wrote that file.
+- No commit or push was made. Await user review before any further evaluation
+
+## Controlled-experiment discrepancy audit (2026-12-11)
+
+- Confirmed and corrected: flattened controlled evidence records did not
+  include `question_id`. The runner now adds the owning question ID to every
+  flattened evidence record.
+- Confirmed and corrected: fixed-size overlap metadata was inferred only from
+  chunk position. Fixed-size chunks now persist `overlap_length`, and runner
+  reconstruction validation uses that recorded value.
+- Confirmed and corrected: cosine ranking accepted non-finite or zero vectors
+  and mismatched embedding dimensions. The runner now validates these inputs
+  before similarity calculation.
+- Confirmed and corrected: chunk-embedding time did not include question
+  embedding time, and retrieval timing did not include cosine-similarity
+  matrix construction. The runner now records query embedding time separately
+  and starts retrieval timing before similarity construction.
+- Potential defect requiring manual review: LICA Q013 evidence text occurs
+  twice on the annotated page. The runner can locate both occurrences but does
+  not yet reject ambiguous evidence; no evidence annotation was changed.
+- Potential defect requiring manual review: VLSI Q007 and Q008 share the same
+  evidence span. It is not necessarily duplicate ground truth, but these
+  questions should be reviewed for whether independent evidence support is
+  required.
+- No existing controlled chunk, embedding, ranking, mapping, metric, or report
+  artifact was modified or regenerated during this audit. A future run using
+  the corrected runner would require a separately identified output directory.
+- Added `tests/test_controlled_four_manual_runner.py`.
+- Regression and complete-suite verification:
+  143 targeted tests and 57 subtests passed; the complete suite passed
+  226 tests and 87 subtests. `git diff --check` passed. Await user review before any further evaluation
+  work.
+
+## Historical status snapshot (2026-11-28)
 
 - Repository: `feature/evidence-to-chunk-mapping`
 - Research scope: an offline design and evaluation of experiment-level
@@ -398,4 +549,8 @@ The preview also contains extracted-text formatting artifacts, including separat
 
 ## Next recommended step
 
-Review the diagnostic report, then plan the next experiment around manually inspected boundary samples and retrieval evaluation. Do not select a threshold solely because it creates fewer chunks. Structure-based and logical-unit-based chunking remain pending.
+Review `experiments/results/controlled_four_manual/inferential_statistical_summary.md`
+and its limitations before planning further annotation or evaluation. Do not
+change queries, evidence labels, or configurations to favor a chunking strategy.
+Any future token-window retrieval comparison should remain a separately
+identified experiment; window-level retrieval has not yet been evaluated.
