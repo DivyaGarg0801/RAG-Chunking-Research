@@ -1,5 +1,29 @@
 # Project Status
 
+## Controlled four-manual experiment (2026-12-11)
+
+- Added `scripts/run_controlled_four_manual_experiment.py` and isolated outputs
+  under `experiments/results/controlled_four_manual/`.
+- Processed 87-page Computer Networks, 51-page Information Security, 46-page
+  LICA, and 98-page VLSI manuals. The existing CN and IS datasets were
+  remapped to controlled source artifacts; LICA and VLSI contain 20 questions
+  and 20 evidence passages each.
+- Used the same local `sentence-transformers/all-MiniLM-L6-v2` model and
+  immutable revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` for semantic
+  chunking and retrieval embeddings.
+- Chunk counts: CN fixed/recursive/semantic/structure/logical =
+  93/98/1599/82/70; IS = 52/56/974/70/34; LICA = 51/55/1074/65/29;
+  VLSI = 70/72/1502/63/40.
+- All 20 questions and 26 CN, 24 IS, 20 LICA, and 20 VLSI evidence passages
+  passed controlled dataset validation; all chunk runs passed reconstruction
+  and size validation.
+- Added requirements entries for pytest and Matplotlib.
+- Final test verification: 221 tests and 87 subtests passed.
+- Final Git status has only `requirements.txt` and
+  `scripts/run_controlled_four_manual_experiment.py` modified or untracked.
+  Historical datasets and experiment directories were preserved. No commit or
+  push was made.
+
 ## IS Lab Manual evaluation run (Milestone 3 complete)
 
 - The approved IS-specific dataset contains 20 questions and 24 evidence
@@ -58,6 +82,36 @@
   no pre-run hash exists, so its prior byte identity cannot be independently
   proven. No later IS workflow used or wrote that file.
 - No commit or push was made. Await user review before any further evaluation
+
+## Controlled-experiment discrepancy audit (2026-12-11)
+
+- Confirmed and corrected: flattened controlled evidence records did not
+  include `question_id`. The runner now adds the owning question ID to every
+  flattened evidence record.
+- Confirmed and corrected: fixed-size overlap metadata was inferred only from
+  chunk position. Fixed-size chunks now persist `overlap_length`, and runner
+  reconstruction validation uses that recorded value.
+- Confirmed and corrected: cosine ranking accepted non-finite or zero vectors
+  and mismatched embedding dimensions. The runner now validates these inputs
+  before similarity calculation.
+- Confirmed and corrected: chunk-embedding time did not include question
+  embedding time, and retrieval timing did not include cosine-similarity
+  matrix construction. The runner now records query embedding time separately
+  and starts retrieval timing before similarity construction.
+- Potential defect requiring manual review: LICA Q013 evidence text occurs
+  twice on the annotated page. The runner can locate both occurrences but does
+  not yet reject ambiguous evidence; no evidence annotation was changed.
+- Potential defect requiring manual review: VLSI Q007 and Q008 share the same
+  evidence span. It is not necessarily duplicate ground truth, but these
+  questions should be reviewed for whether independent evidence support is
+  required.
+- No existing controlled chunk, embedding, ranking, mapping, metric, or report
+  artifact was modified or regenerated during this audit. A future run using
+  the corrected runner would require a separately identified output directory.
+- Added `tests/test_controlled_four_manual_runner.py`.
+- Regression and complete-suite verification:
+  143 targeted tests and 57 subtests passed; the complete suite passed
+  226 tests and 87 subtests. `git diff --check` passed. Await user review before any further evaluation
   work.
 
 ## Current status (2026-11-28)
