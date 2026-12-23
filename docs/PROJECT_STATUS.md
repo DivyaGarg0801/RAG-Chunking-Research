@@ -2,8 +2,10 @@
 
 ## Current status (2026-12-22)
 
-- Current branch: `feature/statistical-significance-tests`. The worktree was
-  clean before this status update; this update changes only this file.
+- Current branch: `feature/logical-unit-v2-bge-embeddings`, created from
+  `origin/master` at `7234c80a961f889b0ddd4acfbce84c0838599769`. The worktree
+  was clean at branch creation. Current changes and results are unstaged; no
+  commit or push was made.
 - Current experiment: the controlled four-manual run covers 80 questions and
   90 annotated evidence passages: Computer Networks 20/26, Information Security
   20/24, LICA 20/20, and VLSI Design 20/20.
@@ -36,6 +38,48 @@
 - Next step: review the inferential report and its limitations before deciding
   on further annotation or evaluation work. Keep queries, relevance labels, and
   configurations unchanged when interpreting strategy comparisons.
+
+## Controlled four-manual BGE-small v2 run (2026-12-22)
+
+- Added `src/chunking/logical.py` Logical-unit v2 independently of v1.
+  V2 groups complete recognized sections under BGE's token limit, splits
+  oversized sections at subsections, numbered steps, paragraphs, and sentences
+  before using tokenizer offsets, and validates exact source reconstruction.
+- Added `experiments/run_controlled_four_manual_bge_v2.py`. It reused the
+  existing four-manual question/evidence datasets, five canonical chunkers,
+  saved source mappings, and evaluation helpers. No MiniLM artifact or
+  historical result was overwritten.
+- BGE-small uses 384-dimensional vectors, a 512-token limit, the existing BGE
+  query instruction on questions only, and cosine retrieval. Twenty canonical
+  chunks exceeded 512 tokens. To preserve the five existing chunk strategies
+  and avoid truncation, the runner split only those embedding inputs into
+  non-overlapping tokenizer-offset windows and averaged their vectors back to
+  one vector per original chunk; it recorded the window count and original
+  token count.
+- All 24 manual-strategy combinations completed: 6,331 chunk vectors,
+  80 question vectors, 480 top-10 retrieval rankings, and per-question metric
+  records for K=1, 3, 5, and 10. Existing Evidence Coverage, Evidence Hit, MRR,
+  nDCG, GNCDCG, and single-chunk evidence-containment implementations were
+  reused.
+- Exactly four output files were written to `results/bge_small_v2/`:
+  `embedding_artifact.json`, `retrieval_results.json`,
+  `evaluation_results.json`, and `experiment_config.json`. Chunk text,
+  extracted documents, question text, and evidence text are referenced from
+  the existing local artifacts rather than copied into the new outputs.
+- Validation confirmed four manuals, six strategies per manual, 80 questions,
+  90 evidence passages, finite 384-dimensional vectors, BGE token limits for
+  every encoded input, unique embedding-to-chunk IDs, and correctly scoped
+  retrieval/evaluation references. No extra intermediate output remained.
+- Commands run:
+  `.\.venv\Scripts\python.exe experiments\run_controlled_four_manual_bge_v2.py`;
+  `.\.venv\Scripts\python.exe -m unittest discover -s tests -q`
+  (247 tests passed); `git diff --check` passed.
+- Model loading emitted the Hugging Face unauthenticated-request notice and
+  tokenizer length warnings while inspecting original over-limit chunks. The
+  model loaded successfully; inputs were windowed and checked before encoding.
+- No known incomplete work. Review actual metrics and limitations before
+  drawing conclusions; do not treat this experiment alone as evidence of
+  general superiority.
 
 ## Controlled four-manual experiment (2026-12-11)
 

@@ -536,7 +536,14 @@ def validate_chunks(text: str, document, strategy: str, records: list[dict], max
         if text[start:end] != chunk_text:
             errors.append(f"{strategy}: chunk {index} source offset mismatch")
     reconstructed = "".join(record["text"] for record in records)
-    if strategy in {"fixed_size", "recursive", "semantic", "structure", "logical_unit"}:
+    if strategy in {
+        "fixed_size",
+        "recursive",
+        "semantic",
+        "structure",
+        "logical_unit",
+        "logical_unit_v2",
+    }:
         if strategy == "fixed_size" and overlap > 0:
             reconstructed = []
             for index, record in enumerate(records):
@@ -713,6 +720,51 @@ def calculate_gncdcg(ranked_positions: list[int], chunk_intervals: dict[int, lis
     return actual_dcg / reference_dcg if reference_dcg else 0.0
 
 
+def calculate_retrieval_metrics(
+    ranked_positions: list[int],
+    question_data: dict,
+    number_of_chunks: int,
+    k: int,
+) -> dict[str, float]:
+    total_evidence = question_data["total_evidence_characters"]
+    chunk_intervals = question_data["chunk_intervals"]
+    relevance_scores = {}
+    for position in range(1, number_of_chunks + 1):
+        covered = interval_length(chunk_intervals.get(position, []))
+        relevance_scores[position] = (
+            min(covered / total_evidence, 1.0) if total_evidence else 0.0
+        )
+
+    covered_intervals = []
+    for position in ranked_positions[:k]:
+        covered_intervals.extend(chunk_intervals.get(position, []))
+    coverage = (
+        interval_length(merge_intervals(covered_intervals)) / total_evidence
+        if total_evidence
+        else 0.0
+    )
+    mrr = 0.0
+    for rank, position in enumerate(ranked_positions[:k], start=1):
+        if relevance_scores[position] >= CHUNK_RELEVANCE_THRESHOLD:
+            mrr = 1.0 / rank
+            break
+
+    return {
+        "Evidence Coverage@K": coverage,
+        "Evidence Hit@K": (
+            1.0 if coverage >= EVIDENCE_HIT_THRESHOLD else 0.0
+        ),
+        "MRR@K": mrr,
+        "nDCG@K": calculate_ndcg(ranked_positions, relevance_scores, k),
+        "GNCDCG@K": calculate_gncdcg(
+            ranked_positions,
+            chunk_intervals,
+            total_evidence,
+            k,
+        ),
+    }
+
+
 def cosine_rank(query_vectors: np.ndarray, chunk_vectors: np.ndarray) -> np.ndarray:
     if query_vectors.ndim != 2 or chunk_vectors.ndim != 2:
         raise ValueError("Embedding matrices must be two-dimensional.")
@@ -789,42 +841,31 @@ def generate_embeddings_and_retrieval(manual_id: str, dataset: dict, chunk_runs:
             question_id = question["question_id"]
             ranked_positions = (np.argsort(-similarity_matrix[question_index], kind="stable") + 1).tolist()
             question_data = question_chunk_intervals[question_id]
-            total_evidence = question_data["total_evidence_characters"]
-            chunk_intervals = question_data["chunk_intervals"]
-            relevance_scores = {}
-            for position in range(1, len(chunks) + 1):
-                covered = interval_length(chunk_intervals.get(position, []))
-                relevance_scores[position] = min(covered / total_evidence, 1.0) if total_evidence else 0.0
 
             for k in K_VALUES:
-                covered_intervals = []
-                for position in ranked_positions[:k]:
-                    covered_intervals.extend(chunk_intervals.get(position, []))
-                covered_intervals = merge_intervals(covered_intervals)
-                coverage = interval_length(covered_intervals) / total_evidence if total_evidence else 0.0
-                hit = 1.0 if coverage >= EVIDENCE_HIT_THRESHOLD else 0.0
-                mrr = 0.0
-                for rank, position in enumerate(ranked_positions[:k], start=1):
-                    if relevance_scores[position] >= CHUNK_RELEVANCE_THRESHOLD:
-                        mrr = 1.0 / rank
-                        break
-                ndcg = calculate_ndcg(ranked_positions, relevance_scores, k)
-                gncdcg = calculate_gncdcg(ranked_positions, chunk_intervals, total_evidence, k)
-                metric_totals[k]["coverage"].append(coverage)
-                metric_totals[k]["hit"].append(hit)
-                metric_totals[k]["mrr"].append(mrr)
-                metric_totals[k]["ndcg"].append(ndcg)
-                metric_totals[k]["gncdcg"].append(gncdcg)
+                metrics = calculate_retrieval_metrics(
+                    ranked_positions,
+                    question_data,
+                    len(chunks),
+                    k,
+                )
+                metric_totals[k]["coverage"].append(
+                    metrics["Evidence Coverage@K"]
+                )
+                metric_totals[k]["hit"].append(metrics["Evidence Hit@K"])
+                metric_totals[k]["mrr"].append(metrics["MRR@K"])
+                metric_totals[k]["ndcg"].append(metrics["nDCG@K"])
+                metric_totals[k]["gncdcg"].append(metrics["GNCDCG@K"])
                 per_question_rows.append({
                     "manual_id": manual_id,
                     "strategy": strategy,
                     "question_id": question_id,
                     "k": k,
-                    "coverage": coverage,
-                    "hit": hit,
-                    "mrr": mrr,
-                    "ndcg": ndcg,
-                    "gncdcg": gncdcg,
+                    "coverage": metrics["Evidence Coverage@K"],
+                    "hit": metrics["Evidence Hit@K"],
+                    "mrr": metrics["MRR@K"],
+                    "ndcg": metrics["nDCG@K"],
+                    "gncdcg": metrics["GNCDCG@K"],
                 })
 
         retrieval_elapsed = time.perf_counter() - retrieval_started
