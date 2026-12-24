@@ -44,3 +44,6 @@ Desktop.ini
 
 # Curated publication-safe results
 !/results/
+
+# Large embedding artifacts remain local; regenerate them from the experiment.
+/results/*/embedding_artifact.json

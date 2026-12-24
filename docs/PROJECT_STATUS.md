@@ -39,6 +39,66 @@
   on further annotation or evaluation work. Keep queries, relevance labels, and
   configurations unchanged when interpreting strategy comparisons.
 
+## Eight-manual dataset review and finalization (2026-12-24)
+
+- Reviewed all 80 draft questions and evidence annotations for DSP, Electrical
+  Circuits, MDPrototyping, and MPMC. Each manual contains 20 questions with
+  unique IDs, and all evidence pages exist in the corresponding extraction
+  artifact.
+- Created the approved final dataset convention for each new manual:
+  `*_questions_final.json` and `*_questions_final_with_line_numbers.json`.
+  The original draft files remain unchanged. The final files retain
+  `annotation_status: draft` to match the existing repository schema; the
+  file names distinguish them from drafts.
+- Applied the approved corrections: MDPrototyping Q005 now has evidence from
+  pages 9 and 10; Electrical Q015/Q016 preserve the extracted `Л` and `Π`
+  symbols; MPMC experiment IDs now map to source EXPT numbers, Q006 is
+  identified as a rotate-right example, Q007 no longer says Experiment 3,
+  and the source typo `STKRING` is preserved in Q016. DSP page 37's
+  Chebyshev-title/Butterworth-aim contradiction remains explicitly
+  represented rather than silently corrected.
+- Custom Python validation confirmed 20 questions per manual, 80 unique
+  combined IDs, valid evidence pages and normalized evidence text, and valid
+  line-number mappings. The complete unittest suite passed all 250 tests.
+- The eight final dataset files are local and Git-ignored under
+  `data/processed/`. The worktree remains clean, and no commit or push was
+  made.
+- Next step: inspect and extend the existing eight-manual experiment runner
+  and configuration without overwriting the four-manual BGE-v2 outputs.
+
+## Eight-manual BGE-small v2 experiment and statistics (2026-12-24)
+
+- Added `experiments/run_controlled_eight_manual_bge_v2.py`. It reuses the
+  existing four-manual BGE-v2 outputs and executes the six canonical
+  strategies for the four newly approved manuals, then combines them into a
+  separate eight-manual output namespace.
+- Added `scripts/run_eight_manual_bge_statistical_analysis.py`. It pairs
+  `manual_id:question_id` across six strategies and runs Friedman, paired
+  Wilcoxon, Holm correction, and Kendall's W for every metric/K group.
+- The eight-manual output is under `results/bge_small_v2_eight_manual/`:
+  `embedding_artifact.json`, `retrieval_results.json`,
+  `evaluation_results.json`, and `experiment_config.json`.
+- Validation confirmed eight manuals, 160 questions, 171 evidence passages,
+  six strategies per manual, K values 1/3/5/10, 960 per-question metric
+  records, 960 top-10 rankings, and 11,709 chunk embedding records.
+- Statistical output is under
+  `results/bge_small_v2_eight_manual/statistical_analysis/`:
+  `friedman_results.json`, `wilcoxon_results.json`, and
+  `statistical_summary.md`. It contains 20 Friedman tests and 300 pairwise
+  Wilcoxon tests. All 20 Friedman omnibus tests were significant after global
+  Holm correction; 100 pairwise comparisons remained significant after
+  per-metric/K Holm correction.
+- The previous `results/bge_small_v2/` files were read only and were not
+  overwritten. The original four-manual BGE results were reused because their
+  local controlled input artifacts are not present in this worktree.
+- Full unittest validation passed all 250 tests. `git diff --check` passed.
+  Hugging Face unauthenticated-request and Windows cache-symlink warnings were
+  emitted; model loading completed. Semantic chunking also emitted the
+  existing over-length MiniLM warning, but the run completed and output
+  validation passed.
+- Remaining limitation: the original four-manual source artifacts were not
+  rerun in this environment; their existing BGE-v2 outputs are reused.
+
 ## Controlled four-manual BGE-small v2 run (2026-12-22)
 
 - Added `src/chunking/logical.py` Logical-unit v2 independently of v1.
