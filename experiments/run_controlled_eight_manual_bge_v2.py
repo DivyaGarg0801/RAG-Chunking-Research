@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -13,7 +14,6 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +28,8 @@ from src.ingestion.extraction_artifact import load_extraction_artifact
 
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
+MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+SEMANTIC_MODEL_REVISION = controlled.MODEL_REVISION
 MODEL_MAX_TOKENS = 512
 EXPECTED_DIMENSIONS = 384
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
@@ -42,6 +44,21 @@ STRATEGIES = (
 )
 K_VALUES = controlled.K_VALUES
 MAX_K = max(K_VALUES)
+PHASE_TIMING_FIELDS = (
+    "ranking_seconds",
+    "metric_calculation_seconds",
+    "result_construction_seconds",
+)
+TIMING_SEMANTICS = {
+    "historical_retrieval_seconds": (
+        "Legacy combined retrieval/ranking/metric/result-construction timing."
+    ),
+    "future_retrieval_seconds": (
+        "Cosine similarity computation only."
+    ),
+    "comparison": "not_directly_comparable",
+    "unavailable_phase_timings": "null",
+}
 OLD_OUTPUT_DIRECTORY = ROOT / "results" / "bge_small_v2"
 OUTPUT_DIRECTORY = ROOT / "results" / "bge_small_v2_eight_manual"
 NEW_MANUALS = {
@@ -338,12 +355,16 @@ def _load_new_manual_inputs(
 
 
 def _run_new_manuals(
-    model: SentenceTransformer,
+    model: Any,
     tokenizer: Any,
     manual_inputs: dict[str, dict[str, Any]],
     model_load_seconds: float,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
     embedding_metadata = bge._embedding_metadata(model)
+    resolved_model_revision = embedding_metadata["model_revision"]
+    embedding_metadata["model_revision"] = MODEL_REVISION
+    embedding_metadata["resolved_model_revision"] = resolved_model_revision
+    embedding_metadata["model_revision_source"] = "pinned_argument"
     run_id = datetime.now(timezone.utc).strftime(
         "bge_small_v2_eight_manual_%Y%m%dT%H%M%SZ"
     )
@@ -484,6 +505,7 @@ def _run_new_manuals(
 
             retrieval_started = time.perf_counter()
             similarities = controlled.cosine_rank(query_vectors, matrix)
+            retrieval_seconds = time.perf_counter() - retrieval_started
             strategy_rankings = []
             metric_observations = {
                 k: {
@@ -495,13 +517,20 @@ def _run_new_manuals(
                 }
                 for k in K_VALUES
             }
+            ranking_seconds = 0.0
+            metric_calculation_seconds = 0.0
+            result_construction_seconds = 0.0
             for question_index, question in enumerate(questions):
+                ranking_started = time.perf_counter()
                 ranked_positions = (
                     np.argsort(
                         -similarities[question_index],
                         kind="stable",
                     ) + 1
                 ).tolist()
+                ranking_seconds += time.perf_counter() - ranking_started
+
+                result_started = time.perf_counter()
                 evidence_ids = [
                     evidence["evidence_id"]
                     for evidence in question["evidence"]
@@ -525,6 +554,9 @@ def _run_new_manuals(
                     "evidence_ids": evidence_ids,
                     "results": top_results,
                 })
+                result_construction_seconds += (
+                    time.perf_counter() - result_started
+                )
 
                 question_metrics = {
                     "manual_id": manual_id,
@@ -533,11 +565,15 @@ def _run_new_manuals(
                     "metrics_at_k": {},
                 }
                 for k in K_VALUES:
+                    metric_started = time.perf_counter()
                     metrics = controlled.calculate_retrieval_metrics(
                         ranked_positions,
                         interval_data[question["question_id"]],
                         len(chunks),
                         k,
+                    )
+                    metric_calculation_seconds += (
+                        time.perf_counter() - metric_started
                     )
                     question_metrics["metrics_at_k"][str(k)] = metrics
                     for metric_name, value in metrics.items():
@@ -545,7 +581,6 @@ def _run_new_manuals(
                 evaluation_output["per_question_metrics"].append(
                     question_metrics
                 )
-            retrieval_seconds = time.perf_counter() - retrieval_started
             aggregate_metrics = {
                 str(k): {
                     name: float(np.mean(values))
@@ -583,6 +618,12 @@ def _run_new_manuals(
                 "retrieval_seconds_per_question": (
                     retrieval_seconds / len(questions) if questions else 0.0
                 ),
+                "ranking_seconds": ranking_seconds,
+                "ranking_seconds_per_question": (
+                    ranking_seconds / len(questions) if questions else 0.0
+                ),
+                "metric_calculation_seconds": metric_calculation_seconds,
+                "result_construction_seconds": result_construction_seconds,
                 "over_limit_canonical_chunks": sum(
                     audit["embedding_window_count"] > 1
                     for audit in token_audits
@@ -637,6 +678,17 @@ def _run_new_manuals(
             "device": "cpu",
             "model_load_seconds": model_load_seconds,
         },
+        "model_revisions": {
+            "bge_embedding": {
+                "model_name": MODEL_NAME,
+                "revision": MODEL_REVISION,
+            },
+            "semantic_chunking": {
+                "model_name": controlled.MODEL_NAME,
+                "revision": SEMANTIC_MODEL_REVISION,
+            },
+        },
+        "timing_semantics": TIMING_SEMANTICS,
     }
     return embedding_artifact, retrieval_output, evaluation_output, config_output
 
@@ -655,6 +707,21 @@ def _augment_old_chunk_statistics(
             strategy_data["min_chunk_characters"] = int(np.min(lengths))
             strategy_data["max_chunk_characters"] = int(np.max(lengths))
             strategy_data["std_chunk_characters"] = float(np.std(lengths))
+
+
+def _mark_unavailable_phase_timings(evaluation: dict[str, Any]) -> None:
+    """Record unavailable legacy phase timings explicitly as null."""
+    for manual_data in evaluation["manuals"].values():
+        for strategy_data in manual_data["strategies"].values():
+            for field in PHASE_TIMING_FIELDS:
+                strategy_data.setdefault(field, None)
+
+
+def _aggregate_phase_timing(values: list[float | None]) -> float | None:
+    """Sum measured phase times; retain null when any phase is unavailable."""
+    if any(value is None for value in values):
+        return None
+    return float(sum(values))
 
 
 def _build_overall(
@@ -689,6 +756,9 @@ def _build_overall(
         chunk_generation = 0.0
         embedding_seconds = 0.0
         retrieval_seconds = 0.0
+        ranking_seconds_values: list[float | None] = []
+        metric_calculation_seconds_values: list[float | None] = []
+        result_construction_seconds_values: list[float | None] = []
         contained = 0
         total_evidence = 0
         for manual_id, manual_data in evaluation["manuals"].items():
@@ -697,6 +767,15 @@ def _build_overall(
             chunk_generation += strategy_data["chunk_generation_seconds"]
             embedding_seconds += strategy_data["embedding_seconds"]
             retrieval_seconds += strategy_data["retrieval_seconds"]
+            ranking_seconds_values.append(
+                strategy_data.get("ranking_seconds")
+            )
+            metric_calculation_seconds_values.append(
+                strategy_data.get("metric_calculation_seconds")
+            )
+            result_construction_seconds_values.append(
+                strategy_data.get("result_construction_seconds")
+            )
             containment = strategy_data["single_chunk_evidence_containment"]
             contained += containment["contained_passages"]
             total_evidence += containment["total_passages"]
@@ -724,6 +803,15 @@ def _build_overall(
             "retrieval_seconds_per_question": (
                 retrieval_seconds / len(records) if records else 0.0
             ),
+            "ranking_seconds": _aggregate_phase_timing(
+                ranking_seconds_values
+            ),
+            "metric_calculation_seconds": _aggregate_phase_timing(
+                metric_calculation_seconds_values
+            ),
+            "result_construction_seconds": _aggregate_phase_timing(
+                result_construction_seconds_values
+            ),
             "metrics_at_k": metrics_at_k,
         }
     return overall
@@ -739,6 +827,7 @@ def _combine_outputs(
     new_evaluation: dict[str, Any],
     new_config: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    _mark_unavailable_phase_timings(old_evaluation)
     _augment_old_chunk_statistics(old_evaluation, old_embedding)
     run_id = datetime.now(timezone.utc).strftime(
         "bge_small_v2_eight_manual_%Y%m%dT%H%M%SZ"
@@ -793,11 +882,19 @@ def _combine_outputs(
     }
     evaluation["overall"] = _build_overall(evaluation, embedding)
 
+    combined_model = dict(old_embedding["model"])
+    combined_model["model_revision"] = MODEL_REVISION
+    combined_model["requested_model_revision"] = MODEL_REVISION
+    combined_model["resolved_model_revision"] = (
+        old_embedding["model"].get("model_revision")
+    )
+    combined_model["model_revision_source"] = "pinned_argument"
+
     config = {
         "experiment": "controlled_eight_manual_bge_small_logical_unit_v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "run_id": run_id,
-        "model": old_embedding["model"],
+        "model": combined_model,
         "retrieval": {
             "similarity": "cosine",
             "k_values": list(K_VALUES),
@@ -812,6 +909,9 @@ def _combine_outputs(
             **old_config["chunking"],
             "new_manual_generation": "in_memory",
             "new_manual_semantic_model": controlled.MODEL_NAME,
+            "new_manual_semantic_model_revision": (
+                SEMANTIC_MODEL_REVISION
+            ),
         },
         "source_inputs": {
             **old_config["source_inputs"],
@@ -829,6 +929,17 @@ def _combine_outputs(
                 "model_load_seconds"
             ],
         },
+        "model_revisions": {
+            "bge_embedding": {
+                "model_name": MODEL_NAME,
+                "revision": MODEL_REVISION,
+            },
+            "semantic_chunking": {
+                "model_name": controlled.MODEL_NAME,
+                "revision": SEMANTIC_MODEL_REVISION,
+            },
+        },
+        "timing_semantics": TIMING_SEMANTICS,
     }
     return embedding, retrieval, evaluation, config
 
@@ -869,16 +980,61 @@ def _write_json(path: Path, data: dict[str, Any]) -> None:
     )
 
 
-def main() -> None:
-    if OUTPUT_DIRECTORY.exists():
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Run the controlled eight-manual BGE experiment.",
+    )
+    parser.add_argument(
+        "--output-directory",
+        type=Path,
+        default=OUTPUT_DIRECTORY,
+        help="New experiment output directory. Existing directories are refused.",
+    )
+    parser.add_argument(
+        "--old-output-directory",
+        type=Path,
+        default=OLD_OUTPUT_DIRECTORY,
+        help="Directory containing the existing four-manual BGE outputs.",
+    )
+    return parser
+
+
+def _validate_output_directory(output_directory: Path) -> None:
+    if output_directory.exists():
         raise FileExistsError(
-            f"Refusing to overwrite existing output: {OUTPUT_DIRECTORY}"
+            f"Refusing to overwrite existing output: {output_directory}"
         )
+
+
+def _write_output_directory(
+    output_directory: Path,
+    output_files: dict[str, dict[str, Any]],
+) -> None:
+    """Write all files to staging, then atomically rename the directory."""
+    output_directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(
+        prefix=".bge_small_v2_eight_manual_staging_",
+        dir=output_directory.parent,
+    ) as temporary_directory:
+        staging = Path(temporary_directory)
+        for filename, data in output_files.items():
+            _write_json(staging / filename, data)
+        _validate_output_directory(output_directory)
+        staging.rename(output_directory)
+
+
+def main(argv: list[str] | None = None) -> None:
+    from sentence_transformers import SentenceTransformer
+
+    args = build_parser().parse_args(argv)
+    output_directory = args.output_directory.expanduser().resolve()
+    old_output_directory = args.old_output_directory.expanduser().resolve()
+    _validate_output_directory(output_directory)
     required = [
-        OLD_OUTPUT_DIRECTORY / "embedding_artifact.json",
-        OLD_OUTPUT_DIRECTORY / "retrieval_results.json",
-        OLD_OUTPUT_DIRECTORY / "evaluation_results.json",
-        OLD_OUTPUT_DIRECTORY / "experiment_config.json",
+        old_output_directory / "embedding_artifact.json",
+        old_output_directory / "retrieval_results.json",
+        old_output_directory / "evaluation_results.json",
+        old_output_directory / "experiment_config.json",
     ]
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
@@ -898,7 +1054,11 @@ def main() -> None:
         raise ValueError("Existing four-manual BGE outputs are incomplete.")
 
     model_started = time.perf_counter()
-    model = SentenceTransformer(MODEL_NAME, device="cpu")
+    model = SentenceTransformer(
+        MODEL_NAME,
+        revision=MODEL_REVISION,
+        device="cpu",
+    )
     model_load_seconds = time.perf_counter() - model_started
     model.max_seq_length = MODEL_MAX_TOKENS
     if (
@@ -909,7 +1069,11 @@ def main() -> None:
         raise ValueError("BGE model configuration failed validation.")
 
     semantic_started = time.perf_counter()
-    semantic_model = load_sentence_model(controlled.MODEL_NAME, device="cpu")
+    semantic_model = load_sentence_model(
+        controlled.MODEL_NAME,
+        device="cpu",
+        revision=SEMANTIC_MODEL_REVISION,
+    )
     semantic_model_load_seconds = time.perf_counter() - semantic_started
     manual_inputs = _load_new_manual_inputs(
         model.tokenizer,
@@ -938,27 +1102,21 @@ def main() -> None:
     )
     _validate_combined(embedding, retrieval, evaluation)
 
-    OUTPUT_DIRECTORY.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(
-        prefix=".bge_small_v2_eight_manual_staging_",
-        dir=OUTPUT_DIRECTORY.parent,
-    ) as temporary_directory:
-        staging = Path(temporary_directory)
-        _write_json(staging / "embedding_artifact.json", embedding)
-        _write_json(staging / "retrieval_results.json", retrieval)
-        _write_json(staging / "evaluation_results.json", evaluation)
-        _write_json(staging / "experiment_config.json", config)
-        if OUTPUT_DIRECTORY.exists():
-            raise FileExistsError(
-                f"Refusing to overwrite existing output: {OUTPUT_DIRECTORY}"
-            )
-        staging.rename(OUTPUT_DIRECTORY)
+    _write_output_directory(
+        output_directory,
+        {
+            "embedding_artifact.json": embedding,
+            "retrieval_results.json": retrieval,
+            "evaluation_results.json": evaluation,
+            "experiment_config.json": config,
+        },
+    )
 
     del model
     del semantic_model
     print(
         f"Completed eight manuals and all six strategies: "
-        f"{OUTPUT_DIRECTORY}"
+        f"{output_directory}"
     )
 
 

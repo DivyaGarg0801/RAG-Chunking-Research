@@ -653,6 +653,55 @@ class LogicalChunkTests(unittest.TestCase):
         self.assertEqual(chunks[0].source_document, "networks.pdf")
         self.assertEqual(chunks[0].text, text)
 
+    def test_v2_detects_program_and_output_sections(self) -> None:
+        text = (
+            "Experiment 8: Signal processing\n"
+            "Program:\n"
+            "print('sample')\n"
+            "Output:\n"
+            "sample\n"
+        )
+
+        chunks = logical_unit_chunk_v2(
+            text,
+            32,
+            token_counter=_test_token_count,
+            token_offsets=_test_token_offsets,
+        )
+
+        self.assertEqual(len(chunks), 1)
+        self.assertEqual(chunks[0].section_headings, ("Program", "Output"))
+        self.assertEqual("".join(chunk.text for chunk in chunks), text)
+
+    def test_v2_splits_oversized_program_and_output_sections(self) -> None:
+        text = (
+            "Experiment 8: Signal processing\n"
+            "Program:\n"
+            "print('sample')\n"
+            "Output:\n"
+            "sample\n"
+        )
+
+        chunks = logical_unit_chunk_v2(
+            text,
+            5,
+            token_counter=_test_token_count,
+            token_offsets=_test_token_offsets,
+        )
+
+        program = next(
+            chunk for chunk in chunks
+            if chunk.section_headings == ("Program",)
+        )
+        output = next(
+            chunk for chunk in chunks
+            if chunk.section_headings == ("Output",)
+        )
+        self.assertLess(program.start_offset, output.start_offset)
+        self.assertIn("Program:", program.text)
+        self.assertIn("Output:", output.text)
+        self.assertEqual("".join(chunk.text for chunk in chunks), text)
+
     def test_v2_splits_oversized_sections_at_procedure_steps(self) -> None:
         text = (
             "Experiment 2: Capture\n"

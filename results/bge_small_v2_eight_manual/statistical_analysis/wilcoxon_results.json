@@ -1,6 +1,8 @@
 {
   "experiment": "controlled_eight_manual_bge_small_logical_unit_v2",
   "alpha": 0.05,
+  "pairwise_holm_family_size": 300,
+  "pairwise_holm_correction": "all_300",
   "pairwise_wilcoxon": [
     {
       "metric": "Evidence Coverage@K",
@@ -14,7 +16,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -27,8 +30,9 @@
       "p_value": 3.7258711687915625e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.843632519429031e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.3459514180931e-07,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -42,7 +46,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -56,7 +61,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -70,7 +76,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -83,8 +90,9 @@
       "p_value": 4.1425645034337767e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.556820953777155e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.823662392313944e-05,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -98,7 +106,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -112,7 +121,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -126,7 +136,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -139,8 +150,9 @@
       "p_value": 5.330297771981718e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.995446657972576e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.2153078920118317e-07,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -153,8 +165,9 @@
       "p_value": 2.5383291056772826e-08,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.045994926812739e-07,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.558940741433249e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -167,8 +180,9 @@
       "p_value": 6.924898826943084e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 9.694858357720319e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.57195203371608e-07,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -182,7 +196,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -196,7 +211,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -210,7 +226,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -224,7 +241,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -237,8 +255,9 @@
       "p_value": 8.851830272515893e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.150737935427066e-14,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.345735022216712e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -252,7 +271,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -266,7 +286,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -280,7 +301,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -293,8 +315,9 @@
       "p_value": 1.8093539779745818e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.5330955691644146e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.048097598549083e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -308,7 +331,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -322,7 +346,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -336,7 +361,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -349,8 +375,9 @@
       "p_value": 4.520527474618865e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.780791211928298e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.2973913852156143e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -363,8 +390,9 @@
       "p_value": 1.8025292462106004e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.9827821708316604e-14,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.740651917533879e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -377,8 +405,9 @@
       "p_value": 1.164231388714919e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.397077666457903e-14,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.0735708662073866e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -392,7 +421,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -406,7 +436,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -420,7 +451,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -434,7 +466,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -447,8 +480,9 @@
       "p_value": 1.682928306708602e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.8512211373794624e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.712199258784086e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -462,7 +496,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -476,7 +511,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -490,7 +526,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -503,8 +540,9 @@
       "p_value": 3.2645848655786203e-19,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.570418811810068e-18,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 9.728462899424288e-17,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -518,7 +556,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -532,7 +571,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -546,7 +586,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -559,8 +600,9 @@
       "p_value": 3.957625042384226e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.749150050861071e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.1397960122066571e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -573,8 +615,9 @@
       "p_value": 2.6451854027061533e-19,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.9677781040592296e-18,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.909104354091399e-17,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -587,8 +630,9 @@
       "p_value": 2.7214757962831524e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.537918535168098e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.892279809221142e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -601,8 +645,9 @@
       "p_value": 0.08446110494940269,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.8446110494940269,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -616,7 +661,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -630,7 +676,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -644,7 +691,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -657,8 +705,9 @@
       "p_value": 2.8914567279384685e-18,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.048039419113856e-17,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.587626481977252e-16,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -671,8 +720,9 @@
       "p_value": 0.09817521006403036,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.7854016805122429,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -686,7 +736,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -700,7 +751,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -713,8 +765,9 @@
       "p_value": 4.8745937823582505e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.362053160594076e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.3941338217544597e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -728,7 +781,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -741,8 +795,9 @@
       "p_value": 0.05804830191903751,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.5224347172713376,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -756,7 +811,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -769,8 +825,9 @@
       "p_value": 8.869314384734189e-18,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.0643177261681027e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.5987091147271174e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -783,8 +840,9 @@
       "p_value": 2.5133995695756456e-19,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.770099354363469e-18,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.540198708726937e-17,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -797,8 +855,9 @@
       "p_value": 3.60691590995424e-18,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.6889906829405116e-17,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.067647109346455e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -811,8 +870,9 @@
       "p_value": 0.03265099239208763,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.3265099239208763,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -826,7 +886,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Coverage@K",
@@ -840,7 +901,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -854,7 +916,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -867,8 +930,9 @@
       "p_value": 9.685577716886878e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.259125103195294e-07,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.130827097715113e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -882,7 +946,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -896,7 +961,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -910,7 +976,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -923,8 +990,9 @@
       "p_value": 5.500274735291217e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.050302208820339e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.00011660582438817381,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -938,7 +1006,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -952,7 +1021,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -966,7 +1036,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -979,8 +1050,9 @@
       "p_value": 1.7795527794675483e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.6693291692013225e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.003993753801984e-07,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -993,8 +1065,9 @@
       "p_value": 3.690818981104652e-08,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.4289827773255827e-07,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.045985378808141e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1007,8 +1080,9 @@
       "p_value": 6.208025202886255e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 8.691235284040757e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.3781815950407485e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1022,7 +1096,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1036,7 +1111,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1050,7 +1126,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1064,7 +1141,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1077,8 +1155,9 @@
       "p_value": 5.984539554641686e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.181447465570023e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.484165809551138e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1092,7 +1171,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1106,7 +1186,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1120,7 +1201,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1133,8 +1215,9 @@
       "p_value": 3.738486853681262e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.233881595153767e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 9.346217134203155e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1148,7 +1231,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1162,7 +1246,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1176,7 +1261,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1189,8 +1275,9 @@
       "p_value": 6.230156968808175e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 9.345235453212262e-14,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.6260709688589337e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1203,8 +1290,9 @@
       "p_value": 4.441136834992742e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.773477885490565e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.1058430719131927e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1217,8 +1305,9 @@
       "p_value": 7.892708459868924e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 8.681979305855816e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.9494989895876243e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1232,7 +1321,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1246,7 +1336,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1260,7 +1351,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1274,7 +1366,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1287,8 +1380,9 @@
       "p_value": 2.9225820008007563e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.214840200880832e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.335680822009898e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1302,7 +1396,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1316,7 +1411,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1330,7 +1426,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1343,8 +1440,9 @@
       "p_value": 2.4557042962653233e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.4379860147714524e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.777743857692292e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1357,8 +1455,9 @@
       "p_value": 0.08985676740402719,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.8087109066362447,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1372,7 +1471,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1386,7 +1486,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1399,8 +1500,9 @@
       "p_value": 2.0332025857998273e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.439843102959793e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.1846665937895595e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1413,8 +1515,9 @@
       "p_value": 3.5049785560782475e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.257467834117371e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.0129388027066135e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1427,8 +1530,9 @@
       "p_value": 5.064071083175021e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.583292408127527e-14,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.3267866237918554e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1441,8 +1545,9 @@
       "p_value": 0.04970357644683354,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.4970357644683354,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1456,7 +1561,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1470,7 +1576,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1483,8 +1590,9 @@
       "p_value": 0.05804830191903751,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.4643864153523001,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1497,8 +1605,9 @@
       "p_value": 2.3346972708447188e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.2685761791826063e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.906784095237139e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1511,8 +1620,9 @@
       "p_value": 0.021025145389993987,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.21025145389993988,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1526,7 +1636,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1540,7 +1651,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1553,8 +1665,9 @@
       "p_value": 1.151830889128865e-12,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.2670139780417517e-11,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.775912442800565e-10,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1568,7 +1681,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1581,8 +1695,9 @@
       "p_value": 0.05804830191903751,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.4643864153523001,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1596,7 +1711,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1609,8 +1725,9 @@
       "p_value": 5.391614438951568e-13,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.4699373267418815e-12,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.3047706942262793e-10,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1623,8 +1740,9 @@
       "p_value": 9.25991571232271e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.3889873568484065e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.4075780852039048e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1637,8 +1755,9 @@
       "p_value": 1.067055084758343e-13,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.3871716101858459e-12,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.603614406810357e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1651,8 +1770,9 @@
       "p_value": 0.03265099239208763,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.29385893152878867,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1665,8 +1785,9 @@
       "p_value": 0.16606790470944277,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.9964074282566566,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "Evidence Hit@K",
@@ -1680,7 +1801,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1694,7 +1816,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1707,8 +1830,9 @@
       "p_value": 4.853469733001744e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.309510652902267e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.0009949612952653575,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1722,7 +1846,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1736,7 +1861,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1750,7 +1876,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1763,8 +1890,9 @@
       "p_value": 0.0005482332341914829,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.006030565576106312,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.11019488007248807,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1778,7 +1906,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1792,7 +1921,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1806,7 +1936,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1819,8 +1950,9 @@
       "p_value": 3.7316495235919267e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.2243093330286975e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.0007687198018599369,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1833,8 +1965,9 @@
       "p_value": 3.753575587360457e-05,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.0004504290704832549,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.007657294198215332,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1847,8 +1980,9 @@
       "p_value": 1.901255867187277e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.8518838007809155e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.0003973624762421409,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1862,7 +1996,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1876,7 +2011,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1890,7 +2026,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1904,7 +2041,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1917,8 +2055,9 @@
       "p_value": 1.8333022302979697e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.5666231224171576e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.25326117429129e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1932,7 +2071,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1946,7 +2086,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1960,7 +2101,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1973,8 +2115,9 @@
       "p_value": 6.474998648218278e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.122498513040106e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.4309747012562395e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -1988,7 +2131,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2002,7 +2146,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2016,7 +2161,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2029,8 +2175,9 @@
       "p_value": 8.821619317211787e-11,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.323242897581768e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.0554373009103463e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2043,8 +2190,9 @@
       "p_value": 5.030280930189834e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.0363371162278e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.1217526474323329e-06,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2057,8 +2205,9 @@
       "p_value": 1.1994175315028448e-09,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.5592427909536983e-08,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.710683621196429e-07,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2072,7 +2221,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2086,7 +2236,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2100,7 +2251,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2114,7 +2266,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2127,8 +2280,9 @@
       "p_value": 2.4782612116435736e-11,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.469565696301003e-10,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.873479071595269e-09,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2142,7 +2296,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2156,7 +2311,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2170,7 +2326,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2183,8 +2340,9 @@
       "p_value": 2.971836795652146e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.2690204752173604e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.805506262043415e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2198,7 +2356,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2212,7 +2371,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2226,7 +2386,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2239,8 +2400,9 @@
       "p_value": 8.592663767978393e-12,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.288899565196759e-10,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.045053976778858e-09,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2253,8 +2415,9 @@
       "p_value": 2.2566559371951328e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.7079871246341593e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.2128752149207564e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2267,8 +2430,9 @@
       "p_value": 5.7975530725976494e-11,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.536818994376944e-10,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.3624249720604475e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2282,7 +2446,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2296,7 +2461,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2310,7 +2476,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2323,8 +2490,9 @@
       "p_value": 0.0925456729021457,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.8329110561193113,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2337,8 +2505,9 @@
       "p_value": 4.955415530603314e-12,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.93758174284464e-11,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.184344311814192e-09,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2352,7 +2521,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2366,7 +2536,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2380,7 +2551,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2393,8 +2565,9 @@
       "p_value": 2.612993306710377e-10,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.8742926373814148e-09,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.009884605433867e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2408,7 +2581,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2422,7 +2596,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2436,7 +2611,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2449,8 +2625,9 @@
       "p_value": 4.426368619532603e-12,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 6.639552929298905e-11,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.0623284686878248e-09,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2463,8 +2640,9 @@
       "p_value": 6.102586877886055e-11,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.323104253463265e-10,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.4280053294253368e-08,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2477,8 +2655,9 @@
       "p_value": 2.9464805811854005e-11,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.8304247555410205e-10,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.953694171597545e-09,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2492,7 +2671,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2505,8 +2685,9 @@
       "p_value": 0.06460238274939092,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.6460238274939092,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "MRR@K",
@@ -2520,7 +2701,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2534,7 +2716,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2547,8 +2730,9 @@
       "p_value": 1.328182374755725e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.7266370871824425e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.00027891829869870224,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2562,7 +2746,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2576,7 +2761,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2590,7 +2776,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2603,8 +2790,9 @@
       "p_value": 4.482983114766602e-05,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.0004931281426243262,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.009100455722976202,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2618,7 +2806,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2632,7 +2821,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2646,7 +2836,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2659,8 +2850,9 @@
       "p_value": 1.7186343572394572e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.577951535859186e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.729436555209622e-05,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2673,8 +2865,9 @@
       "p_value": 2.123338941384623e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.5480067296615478e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.0004416544998080016,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2687,8 +2880,9 @@
       "p_value": 2.6617025054178045e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7263835075849262e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.7226603866482796e-05,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2702,7 +2896,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2716,7 +2911,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2730,7 +2926,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2744,7 +2941,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2757,8 +2955,9 @@
       "p_value": 1.6127984490074506e-13,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.7740782939081955e-12,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.9191002310881047e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2772,7 +2971,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2786,7 +2986,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2800,7 +3001,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2813,8 +3015,9 @@
       "p_value": 1.4261306144517506e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.9965828602324507e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.6508943729964814e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2828,7 +3031,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2842,7 +3046,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2856,7 +3061,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2869,8 +3075,9 @@
       "p_value": 1.3889394739658702e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.0834092109488054e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.902919921844095e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2883,8 +3090,9 @@
       "p_value": 8.352616766766629e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.0023140120119954e-12,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.046391107857824e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2897,8 +3105,9 @@
       "p_value": 2.5349034856191323e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.295374531304872e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.387956783760213e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2912,7 +3121,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2926,7 +3136,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2940,7 +3151,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2954,7 +3166,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2967,8 +3180,9 @@
       "p_value": 1.0567216568220221e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.1623938225042243e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.7263418746008172e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2982,7 +3196,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -2995,8 +3210,9 @@
       "p_value": 0.04798603173307293,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.47986031733072926,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3010,7 +3226,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3023,8 +3240,9 @@
       "p_value": 6.124345549646105e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 8.574083769504547e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.7393141360994938e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3038,7 +3256,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3052,7 +3271,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3066,7 +3286,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3079,8 +3300,9 @@
       "p_value": 1.5941063195722243e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.3911594793583364e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.638849389955172e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3093,8 +3315,9 @@
       "p_value": 3.243776802410771e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.8925321628929255e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.79063513453319e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3107,8 +3330,9 @@
       "p_value": 2.8818194654488175e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7463653050834625e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.89618533532976e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3122,7 +3346,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3135,8 +3360,9 @@
       "p_value": 0.10729386555491177,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.965644789994206,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3150,7 +3376,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3164,7 +3391,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3177,8 +3405,9 @@
       "p_value": 7.270611443801561e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.997672588181717e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.9339826440512152e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3192,7 +3421,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3205,8 +3435,9 @@
       "p_value": 0.06294074619138934,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.5664667157225041,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3219,8 +3450,9 @@
       "p_value": 0.13803590101022345,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.9662513070715641,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3233,8 +3465,9 @@
       "p_value": 3.6597215875450347e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.757638063808545e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 9.844651070496143e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3248,7 +3481,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3261,8 +3495,9 @@
       "p_value": 0.1034185330065913,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.8273482640527304,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3276,7 +3511,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3289,8 +3525,9 @@
       "p_value": 5.2279794838263495e-18,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.841969225739524e-17,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.5370259682449468e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3303,8 +3540,9 @@
       "p_value": 4.525320967550997e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.4303851610611966e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.2127860193036673e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3317,8 +3555,9 @@
       "p_value": 2.1775983758756037e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.048637726225845e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 6.031947501175422e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3332,7 +3571,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3345,8 +3585,9 @@
       "p_value": 0.054602275958072675,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.5460227595807268,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "nDCG@K",
@@ -3360,7 +3601,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3374,7 +3616,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3387,8 +3630,9 @@
       "p_value": 1.315641614309226e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.710334098601994e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.0002776003806192467,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3402,7 +3646,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3416,7 +3661,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3430,7 +3676,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3443,8 +3690,9 @@
       "p_value": 4.5198012136141955e-05,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 0.0004971781334975616,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.009129998451500676,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3458,7 +3706,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3472,7 +3721,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3486,7 +3736,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3499,8 +3750,9 @@
       "p_value": 1.7554576704013955e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.633186505602093e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.7917885680670144e-05,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3513,8 +3765,9 @@
       "p_value": 2.162695576629232e-06,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.5952346919550783e-05,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 0.00044767798436225106,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3527,8 +3780,9 @@
       "p_value": 2.688289218112726e-07,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7636049053578165e-06,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.7529389267612336e-05,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3542,7 +3796,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3556,7 +3811,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3570,7 +3826,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3584,7 +3841,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3597,8 +3855,9 @@
       "p_value": 9.521098798361346e-15,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.3329538317705884e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.4659645887755888e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3612,7 +3871,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3626,7 +3886,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3640,7 +3901,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3653,8 +3915,9 @@
       "p_value": 1.3152482827651128e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.7098227675946465e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.3801880867063397e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3668,7 +3931,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3682,7 +3946,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3696,7 +3961,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3709,8 +3975,9 @@
       "p_value": 1.2726189313014503e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.9089283969521755e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 3.58878538627009e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3723,8 +3990,9 @@
       "p_value": 8.13707321686854e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 8.950780538555395e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.001720011349661e-11,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3737,8 +4005,9 @@
       "p_value": 2.2169770763915627e-14,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.660372491669875e-13,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.631121774034569e-12,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3752,7 +4021,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3766,7 +4036,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3780,7 +4051,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3794,7 +4066,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3807,8 +4080,9 @@
       "p_value": 2.8475713492458163e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7018427540195616e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 7.830821210425995e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3822,7 +4096,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3836,7 +4111,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3850,7 +4126,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3863,8 +4140,9 @@
       "p_value": 5.86324085467739e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 8.208537196548346e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.671023643583056e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3878,7 +4156,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3892,7 +4171,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3906,7 +4186,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3919,8 +4200,9 @@
       "p_value": 1.4579160795842563e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.1868741193763845e-16,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 4.257114952386028e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3933,8 +4215,9 @@
       "p_value": 3.0217023624519775e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7018427540195616e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.219030425869379e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3947,8 +4230,9 @@
       "p_value": 2.964863220521e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 3.7018427540195616e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 8.09407659202233e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3962,7 +4246,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3976,7 +4261,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -3990,7 +4276,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4004,7 +4291,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4017,8 +4305,9 @@
       "p_value": 8.011964604713311e-17,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 1.1216750446598635e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 2.2673859831338672e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4032,7 +4321,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4046,7 +4336,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4060,7 +4351,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4073,8 +4365,9 @@
       "p_value": 3.4099710677532796e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 4.091965281303936e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 9.206921882933855e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4088,7 +4381,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4101,8 +4395,9 @@
       "p_value": 0.1034185330065913,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.9307667970593217,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4116,7 +4411,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4129,8 +4425,9 @@
       "p_value": 4.8492769848730164e-18,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 7.273915477309525e-17,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.4305367105375398e-15,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4143,8 +4440,9 @@
       "p_value": 4.78722177917667e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 5.265943957094336e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 1.2781882150401707e-13,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4157,8 +4455,9 @@
       "p_value": 2.1468290547910897e-16,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": true,
-      "holm_adjusted_p_value": 2.7908777712284167e-15,
-      "significant_after_holm": true
+      "holm_adjusted_p_value": 5.968184772319229e-14,
+      "significant_after_holm": true,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4172,7 +4471,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4185,8 +4485,9 @@
       "p_value": 0.05414864002829944,
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
-      "holm_adjusted_p_value": 0.5414864002829943,
-      "significant_after_holm": false
+      "holm_adjusted_p_value": 1.0,
+      "significant_after_holm": false,
+      "holm_family_size": 300
     },
     {
       "metric": "GNCDCG@K",
@@ -4200,7 +4501,8 @@
       "method": "normal approximation (Pratt zeros, average tied ranks, continuity correction)",
       "significant_at_0_05": false,
       "holm_adjusted_p_value": 1.0,
-      "significant_after_holm": false
+      "significant_after_holm": false,
+      "holm_family_size": 300
     }
   ]
 }

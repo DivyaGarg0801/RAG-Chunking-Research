@@ -124,7 +124,7 @@ _SENTENCE_LIKE_EXPERIMENT_TITLE = re.compile(
 _V2_SECTION_PATTERN = re.compile(
     r"^\s*(?:\d+(?:\.\d+)*[.)]?\s*)?"
     r"(?P<label>Aim|Objective|Theory|Apparatus|Equipment|Materials?|"
-    r"Requirements?|Algorithm|Procedure|Observations?|Results?|"
+    r"Requirements?|Algorithm|Procedure|Program|Output|Observations?|Results?|"
     r"Analysis|Discussion|Conclusion|Summary|Method|Implementation|"
     r"Hypothesis|Task)"
     r"(?:\s*[:.\-–—]\s*.*)?\s*$",
