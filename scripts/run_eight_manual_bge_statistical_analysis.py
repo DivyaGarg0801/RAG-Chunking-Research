@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from itertools import combinations
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 
@@ -54,6 +56,18 @@ def _write_json(path: Path, data: Any) -> None:
         json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
+
+
+def _apply_pairwise_holm(
+    pairwise_rows: list[dict[str, Any]],
+) -> None:
+    """Apply one Holm family across all 300 pairwise comparisons."""
+    raw_pvalues = [row["p_value"] for row in pairwise_rows]
+    adjusted = holm_bonferroni(raw_pvalues)
+    for row, corrected in zip(pairwise_rows, adjusted):
+        row["holm_adjusted_p_value"] = corrected
+        row["significant_after_holm"] = corrected < ALPHA
+        row["holm_family_size"] = len(pairwise_rows)
 
 
 def _score_records(
@@ -124,8 +138,6 @@ def _analysis_rows(
                 ),
             })
 
-            raw_pvalues = []
-            family_rows = []
             for strategy_a, strategy_b in combinations(STRATEGIES, 2):
                 result = wilcoxon_signed_rank(
                     paired.scores[strategy_a],
@@ -143,13 +155,9 @@ def _analysis_rows(
                     "method": result.method,
                     "significant_at_0_05": result.pvalue < ALPHA,
                 }
-                family_rows.append(row)
-                raw_pvalues.append(result.pvalue)
-            adjusted = holm_bonferroni(raw_pvalues)
-            for row, corrected in zip(family_rows, adjusted):
-                row["holm_adjusted_p_value"] = corrected
-                row["significant_after_holm"] = corrected < ALPHA
                 pairwise_rows.append(row)
+
+    _apply_pairwise_holm(pairwise_rows)
 
     friedman_pvalues = [
         row["p_value"] for row in friedman_rows
@@ -179,7 +187,7 @@ def _summary_markdown(
         "- K values: 1, 3, 5, and 10.",
         "- Friedman test: six matched strategy columns.",
         "- Post-hoc tests: two-sided paired Wilcoxon signed-rank tests for all 15 strategy pairs.",
-        "- Holm correction: within each metric/K family of 15 pairwise p-values; a second Holm family covers the 20 Friedman omnibus p-values.",
+        "- Holm correction: one family covers all 300 pairwise p-values; a separate family covers the 20 Friedman omnibus p-values.",
         "- Kendall's W: calculated from each Friedman statistic.",
         "",
         "## Friedman results",
@@ -247,17 +255,67 @@ def _summary_markdown(
     return "\n".join(lines)
 
 
-def main() -> None:
-    if not EVALUATION_PATH.is_file():
-        raise FileNotFoundError(
-            f"Eight-manual evaluation output is required: {EVALUATION_PATH}"
-        )
-    if OUTPUT_DIRECTORY.exists():
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Run paired statistics for the eight-manual BGE experiment.",
+    )
+    parser.add_argument(
+        "--evaluation-path",
+        type=Path,
+        default=EVALUATION_PATH,
+        help="Eight-manual evaluation_results.json path.",
+    )
+    parser.add_argument(
+        "--output-directory",
+        type=Path,
+        default=OUTPUT_DIRECTORY,
+        help="Analysis output directory. Existing directories are refused.",
+    )
+    return parser
+
+
+def _validate_output_directory(output_directory: Path) -> None:
+    if output_directory.exists():
         raise FileExistsError(
-            f"Refusing to overwrite existing analysis output: {OUTPUT_DIRECTORY}"
+            f"Refusing to overwrite existing analysis output: "
+            f"{output_directory}"
         )
 
-    evaluation = _read_json(EVALUATION_PATH)
+
+def _write_analysis_output_directory(
+    output_directory: Path,
+    output: dict[str, Any],
+    wilcoxon_output: dict[str, Any],
+    summary: str,
+) -> None:
+    """Write analysis files to staging, then atomically rename the directory."""
+    output_directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(
+        prefix=".eight_manual_statistical_staging_",
+        dir=output_directory.parent,
+    ) as temporary_directory:
+        staging = Path(temporary_directory)
+        _write_json(staging / "friedman_results.json", output)
+        _write_json(staging / "wilcoxon_results.json", wilcoxon_output)
+        (staging / "statistical_summary.md").write_text(
+            summary,
+            encoding="utf-8",
+        )
+        _validate_output_directory(output_directory)
+        staging.rename(output_directory)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    evaluation_path = args.evaluation_path.expanduser().resolve()
+    output_directory = args.output_directory.expanduser().resolve()
+    if not evaluation_path.is_file():
+        raise FileNotFoundError(
+            f"Eight-manual evaluation output is required: {evaluation_path}"
+        )
+    _validate_output_directory(output_directory)
+
+    evaluation = _read_json(evaluation_path)
     if (
         evaluation["manual_count"] != 8
         or evaluation["question_count"] != 160
@@ -276,29 +334,26 @@ def main() -> None:
         "strategies": list(STRATEGIES),
         "metrics": list(METRICS),
         "k_values": list(K_VALUES),
+        "pairwise_holm_family_size": 300,
+        "pairwise_holm_correction": "all_300",
         "friedman": friedman_rows,
         "pairwise_wilcoxon": pairwise_rows,
     }
-    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
-    _write_json(
-        OUTPUT_DIRECTORY / "friedman_results.json",
+    _write_analysis_output_directory(
+        output_directory,
         output,
-    )
-    _write_json(
-        OUTPUT_DIRECTORY / "wilcoxon_results.json",
         {
             "experiment": output["experiment"],
             "alpha": ALPHA,
+            "pairwise_holm_family_size": 300,
+            "pairwise_holm_correction": "all_300",
             "pairwise_wilcoxon": pairwise_rows,
         },
-    )
-    (OUTPUT_DIRECTORY / "statistical_summary.md").write_text(
         _summary_markdown(friedman_rows, pairwise_rows),
-        encoding="utf-8",
     )
     print(
         f"Completed 20 Friedman tests and 300 pairwise Wilcoxon tests: "
-        f"{OUTPUT_DIRECTORY}"
+        f"{output_directory}"
     )
 
 

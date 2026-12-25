@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "description": "Lightweight manifest of required local dataset inputs. PDFs and extracted text are intentionally not committed.",
+  "source_pdfs": [
+    {
+      "path": "data/raw/computer_networks_lab_manual.pdf",
+      "manual_id": "computer_networks",
+      "available_in_workspace": true,
+      "sha256": "0CC14569AEB7BE478D80ED048BA25D5845A2DC0C3432E5B2FE4FC559D5DE0126"
+    },
+    {
+      "path": "data/raw/IS Lab Manual.pdf",
+      "manual_id": "information_security",
+      "available_in_workspace": true,
+      "sha256": "B88AA1819CA7726EC5E79FA823BD2D36B7A24CB58494027BF71BE6B573D05BEC"
+    },
+    {
+      "path": "data/raw/LICA Lab Manual.pdf",
+      "manual_id": "lica",
+      "available_in_workspace": true,
+      "sha256": "AE88CEC77B0B2EBFFCBD0C6A8865B26E5E13E3F85DACC3F1D4A48C79B3BE5A68"
+    },
+    {
+      "path": "data/raw/VLSI Lab manual.pdf",
+      "manual_id": "vlsi",
+      "available_in_workspace": true,
+      "sha256": "6287CC8FAEBBB7C1F82BAF06A11148947423ABD61D40BD20E870A1A72D760CDC"
+    },
+    {
+      "path": "data/raw/DSP Lab Manual.pdf",
+      "manual_id": "dsp",
+      "available_in_workspace": true,
+      "sha256": "2CFABEAFE1E008E334ADBEEDF408D6F0AC0F5BB8BF5CD4136AC4B39C3882635F"
+    },
+    {
+      "path": "data/raw/Electrical Circuits Lab Manual.pdf",
+      "manual_id": "electrical_circuits",
+      "available_in_workspace": true,
+      "sha256": "0931601E5500DF0FF373B7F70DB442FFDE8CC28519171C4B2E34CEFAAB3EC55F"
+    },
+    {
+      "path": "data/raw/MDPrototyping Lab Manual.pdf",
+      "manual_id": "mdprototyping",
+      "available_in_workspace": true,
+      "sha256": "FCB8C580B764B514240C381EE1B140873EA3AE0BFB5BA2DE91187DEF67C6FA79"
+    },
+    {
+      "path": "data/raw/MPMC Lab manual.pdf",
+      "manual_id": "mpmc",
+      "available_in_workspace": true,
+      "sha256": "4E81517F84B9373F8F837F8784B407116E5D319B38073E47FDA4A1DEE7978858"
+    }
+  ],
+  "extraction_artifacts": [
+    {
+      "path": "data/processed/extracted/extracted_pages.json",
+      "manual_id": "computer_networks",
+      "available_in_workspace": true,
+      "sha256": "94EABFB2B4658E2BA352AA9FE41F8C252765295BD1C6B4ADF71A77D09898905B"
+    },
+    {
+      "path": "data/processed/is_lab_manual/source_verified_pages.json",
+      "manual_id": "information_security",
+      "available_in_workspace": false,
+      "sha256": null
+    },
+    {
+      "path": "data/processed/dsp_lab_manual/extracted_pages.json",
+      "manual_id": "dsp",
+      "available_in_workspace": true,
+      "sha256": "EB06CAFB57C52A95BD92DB4897FAA9AC2D6B762B9054997CB0E1175DB318E2A3"
+    },
+    {
+      "path": "data/processed/electrical_circuits_lab_manual/extracted_pages.json",
+      "manual_id": "electrical_circuits",
+      "available_in_workspace": true,
+      "sha256": "347FB34E358C6B8A89F0D9515397ED8DFF994D22CF3BDE5438BAF042654ADB2D"
+    },
+    {
+      "path": "data/processed/mdprototyping_lab_manual/extracted_pages.json",
+      "manual_id": "mdprototyping",
+      "available_in_workspace": true,
+      "sha256": "A0100DF043E4872C8681505E4305EA4D85295650FFC90A1D9E09A2BE23FD1D32"
+    },
+    {
+      "path": "data/processed/mpmc_lab_manual/extracted_pages.json",
+      "manual_id": "mpmc",
+      "available_in_workspace": true,
+      "sha256": "1DAB9586746BC0698F1DD34405CC68B6DE9402629EA94329EB2B6A1430B6E2D3"
+    }
+  ],
+  "question_datasets": [
+    {
+      "path": "data/processed/evaluation/questions_with_line_numbers.json",
+      "manual_id": "computer_networks",
+      "available_in_workspace": true,
+      "sha256": "24C4379B24BD4862250431D59E39287C592DF9BDC1EFBEED3760B40B48F173A2"
+    },
+    {
+      "path": "data/processed/is_lab_manual/evaluation/is_questions_final_with_line_numbers.json",
+      "manual_id": "information_security",
+      "available_in_workspace": false,
+      "sha256": null
+    },
+    {
+      "path": "data/processed/dsp_lab_manual/evaluation/dsp_questions_final_with_line_numbers.json",
+      "manual_id": "dsp",
+      "available_in_workspace": true,
+      "sha256": "0BD7F5249FD5E0445556161AF98E1DD6DD1F8CA10D07B56E5AF1B9DDACD98997"
+    },
+    {
+      "path": "data/processed/electrical_circuits_lab_manual/evaluation/electrical_circuits_questions_final_with_line_numbers.json",
+      "manual_id": "electrical_circuits",
+      "available_in_workspace": true,
+      "sha256": "07BA499A247F88CC85FFA6F221B66719A9B231BD48E64202921CCF0B4E2C5448"
+    },
+    {
+      "path": "data/processed/mdprototyping_lab_manual/evaluation/mdprototyping_questions_final_with_line_numbers.json",
+      "manual_id": "mdprototyping",
+      "available_in_workspace": true,
+      "sha256": "6F4793BEABBE56428A63C279839AB756D55311CD6459EBBDA460FCF837435778"
+    },
+    {
+      "path": "data/processed/mpmc_lab_manual/evaluation/mpmc_questions_final_with_line_numbers.json",
+      "manual_id": "mpmc",
+      "available_in_workspace": true,
+      "sha256": "7C5C8EFBEB6128FEABBCCCBDF8A6AA8F0E0F384AEEC2AA421FEF2A0E8B61CF37"
+    }
+  ]
+}

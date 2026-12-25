@@ -86,8 +86,8 @@
   `friedman_results.json`, `wilcoxon_results.json`, and
   `statistical_summary.md`. It contains 20 Friedman tests and 300 pairwise
   Wilcoxon tests. All 20 Friedman omnibus tests were significant after global
-  Holm correction; 100 pairwise comparisons remained significant after
-  per-metric/K Holm correction.
+  Holm correction. The review-corrected all-300 pairwise Holm policy leaves
+  99 pairwise comparisons significant.
 - The previous `results/bge_small_v2/` files were read only and were not
   overwritten. The original four-manual BGE results were reused because their
   local controlled input artifacts are not present in this worktree.
@@ -98,6 +98,42 @@
   validation passed.
 - Remaining limitation: the original four-manual source artifacts were not
   rerun in this environment; their existing BGE-v2 outputs are reused.
+
+## Pre-merge review fixes (2026-12-26)
+
+- Corrected the eight-manual pairwise policy to one Holm family across all
+  300 pairwise comparisons. The raw `p_value` fields remain unchanged;
+  the all-300 correction leaves 99 pairwise comparisons significant.
+- Added configurable `--output-directory` and `--old-output-directory`
+  arguments to the eight-manual runner. Added `--evaluation-path` and
+  `--output-directory` to the statistical runner. Both runners stage outputs
+  and refuse existing directories, preserving committed results.
+- Separated cosine retrieval, rank ordering, metric calculation, and result
+  construction timing in the eight-manual evaluation output.
+- Pinned `BAAI/bge-small-en-v1.5` revision
+  `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` and recorded the semantic
+  model revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` in the
+  experiment configuration.
+- Added Logical-unit v2 `Program` and `Output` heading detection with a
+  focused reconstruction test.
+- Added focused tests for runner CLI/output handling and the 300-comparison
+  Holm policy.
+- Added `docs/DATASET_REPRODUCIBILITY.md` and a lightweight
+  `data/DATA_MANIFEST.json`. Original PDFs and extracted artifacts remain
+  excluded from Git; the manifest records available hashes and missing inputs.
+- Removed the trailing whitespace from `.gitignore`.
+- Validation: the complete unittest suite passed all 262 tests, and
+  `git diff --check` passed. The full eight-manual experiment was not rerun;
+  only the derived statistical analysis was regenerated to apply the all-300
+  Holm policy.
+- Corrected the four locally available source-PDF manifest entries and
+  verified their actual SHA-256 hashes.
+- Preserved missing historical phase timings as explicit null values through
+  aggregation and serialization. Documented that legacy combined retrieval
+  timing is not directly comparable to future cosine-only retrieval timing.
+- Added focused tests for staging cleanup after write failure, successful
+  custom-output main() invocation, null historical timing aggregation, and
+  oversized Program/Output section splitting.
 
 ## Controlled four-manual BGE-small v2 run (2026-12-22)
 
