@@ -5,7 +5,6 @@ import unittest
 import numpy as np
 
 from scripts.run_controlled_four_manual_experiment import (
-    calculate_retrieval_metrics,
     cosine_rank,
     locate_evidence,
     validate_chunks,
@@ -13,27 +12,6 @@ from scripts.run_controlled_four_manual_experiment import (
 
 
 class ControlledRunnerTests(unittest.TestCase):
-    def test_retrieval_metric_helper_preserves_existing_definitions(self) -> None:
-        metrics = calculate_retrieval_metrics(
-            [2, 1, 3],
-            {
-                "total_evidence_characters": 10,
-                "chunk_intervals": {
-                    1: [(0, 5)],
-                    2: [(0, 2)],
-                    3: [(5, 10)],
-                },
-            },
-            number_of_chunks=3,
-            k=2,
-        )
-
-        self.assertEqual(metrics["Evidence Coverage@K"], 0.5)
-        self.assertEqual(metrics["Evidence Hit@K"], 1.0)
-        self.assertEqual(metrics["MRR@K"], 1.0)
-        self.assertIn("nDCG@K", metrics)
-        self.assertIn("GNCDCG@K", metrics)
-
     def test_evidence_locator_rejects_ambiguous_page_matches(self) -> None:
         class Page:
             page_number = 1

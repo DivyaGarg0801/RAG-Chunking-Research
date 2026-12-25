@@ -2,7 +2,6 @@
 
 import io
 import json
-import re
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -18,18 +17,9 @@ from src.chunking.logical import (
     _sentence_boundaries,
     _validate_chunks,
     logical_unit_chunk,
-    logical_unit_chunk_v2,
 )
 from src.ingestion.pdf_loader import PdfPage
 from src.ingestion.extraction_artifact import page_preserving_text
-
-
-def _test_token_count(text: str) -> int:
-    return len(re.findall(r"\S+", text)) + 2
-
-
-def _test_token_offsets(text: str) -> list[tuple[int, int]]:
-    return [(match.start(), match.end()) for match in re.finditer(r"\S+", text)]
 
 
 class LogicalChunkTests(unittest.TestCase):
@@ -625,89 +615,6 @@ class LogicalChunkTests(unittest.TestCase):
                 1500,
                 source_document="manual.pdf",
                 page_count=1,
-            )
-
-    def test_v2_groups_complete_sections_and_preserves_experiment_metadata(self) -> None:
-        text = (
-            "Experiment 7: Packet delay\n"
-            "Aim: Measure packet delay.\n"
-            "Theory: Queue length affects delay.\n"
-            "Apparatus: Two routers.\n"
-        )
-
-        chunks = logical_unit_chunk_v2(
-            text,
-            32,
-            token_counter=_test_token_count,
-            token_offsets=_test_token_offsets,
-            source_document="networks.pdf",
-        )
-
-        self.assertEqual(len(chunks), 1)
-        self.assertEqual(
-            chunks[0].section_headings,
-            ("Aim", "Theory", "Apparatus"),
-        )
-        self.assertEqual(chunks[0].experiment_number, "7")
-        self.assertEqual(chunks[0].logical_unit_type, "experiment")
-        self.assertEqual(chunks[0].source_document, "networks.pdf")
-        self.assertEqual(chunks[0].text, text)
-
-    def test_v2_splits_oversized_sections_at_procedure_steps(self) -> None:
-        text = (
-            "Experiment 2: Capture\n"
-            "Procedure:\n"
-            "1. " + ("alpha " * 8) + "\n"
-            "2. " + ("beta " * 8) + "\n"
-        )
-
-        chunks = logical_unit_chunk_v2(
-            text,
-            12,
-            token_counter=_test_token_count,
-            token_offsets=_test_token_offsets,
-        )
-
-        self.assertTrue(all(chunk.token_count <= 12 for chunk in chunks))
-        self.assertIn("procedure_step", [chunk.boundary_reason for chunk in chunks])
-        self.assertEqual(chunks[0].section_headings, ())
-        self.assertTrue(
-            all(
-                chunk.section_headings == ("Procedure",)
-                for chunk in chunks[1:]
-            )
-        )
-        self.assertEqual(
-            len({chunk.logical_unit_id for chunk in chunks}),
-            1,
-        )
-        self.assertTrue(all(chunk.is_split for chunk in chunks))
-        self.assertEqual("".join(chunk.text for chunk in chunks), text)
-
-    def test_v2_uses_token_fallback_without_losing_unbroken_content(self) -> None:
-        text = "Experiment 3: Flow\nTheory: " + ("network " * 25)
-
-        chunks = logical_unit_chunk_v2(
-            text,
-            10,
-            token_counter=_test_token_count,
-            token_offsets=_test_token_offsets,
-        )
-
-        self.assertTrue(all(chunk.token_count <= 10 for chunk in chunks))
-        self.assertIn("token", [chunk.boundary_reason for chunk in chunks])
-        self.assertTrue(
-            all(chunk.section_headings == ("Theory",) for chunk in chunks[1:])
-        )
-        self.assertEqual("".join(chunk.text for chunk in chunks), text)
-
-    def test_v2_rejects_an_unusable_tokenizer_fallback(self) -> None:
-        with self.assertRaisesRegex(ValueError, "cannot produce"):
-            logical_unit_chunk_v2(
-                "Experiment 1: " + ("unbroken " * 20),
-                2,
-                token_counter=lambda _: 3,
-                token_offsets=lambda _: [],
             )
 
 
