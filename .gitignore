@@ -47,3 +47,4 @@ Desktop.ini
 
 # Large embedding artifacts remain local; regenerate them from the experiment.
 /results/*/embedding_artifact.json
+ 
