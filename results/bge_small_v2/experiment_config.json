@@ -1,0 +1,148 @@
+{
+  "experiment": "controlled_four_manual_bge_small_logical_unit_v2",
+  "generated_at_utc": "2026-12-22T18:04:50.882314+00:00",
+  "run_id": "bge_small_v2_20261222T175733Z",
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "model_revision": null,
+    "device": "cpu",
+    "maximum_sequence_length": 512,
+    "embedding_dimensions": 384,
+    "batch_size": 32,
+    "normalize_embeddings": false,
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "query_instruction_applied_to": "questions_only",
+    "passage_instruction": null,
+    "oversized_passage_policy": "Split by fast-tokenizer character offsets into non-overlapping lossless inputs of at most 512 tokens. Average window vectors to retain one embedding per original chunk.",
+    "token_count_policy": "Count BGE tokenizer tokens including special tokens, without truncation. Every encode input is checked before model.encode.",
+    "software_versions": {
+      "python": "3.13.14",
+      "sentence_transformers": "5.2.0",
+      "transformers": "5.22.1",
+      "torch": "2.15.0",
+      "numpy": "2.5.4"
+    }
+  },
+  "retrieval": {
+    "similarity": "cosine",
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "chunk_relevance_threshold": 0.1,
+    "evidence_hit_threshold": 0.5,
+    "query_count": 80,
+    "evidence_passage_count": 90
+  },
+  "chunking": {
+    "canonical_chunk_configuration": "experiments\\results\\controlled_four_manual\\config\\standardized_chunking_config.json",
+    "canonical_chunk_configuration_sha256": "6fda75aa0186399795f131e454022358c8352d7c3b70927f713653a995df123f",
+    "logical_unit_v2": {
+      "maximum_chunk_tokens": 512,
+      "group_consecutive_complete_sections": true,
+      "oversized_section_split_order": [
+        "subsection",
+        "numbered_procedure_step",
+        "paragraph",
+        "sentence",
+        "token_offsets"
+      ]
+    }
+  },
+  "source_inputs": {
+    "computer_networks": {
+      "source_pdf": "computer_networks_lab_manual.pdf",
+      "source_pdf_sha256": "0cc14569aeb7be478d80ed048ba25d5845a2dc0c3432e5b2fe4fc559d5de0126",
+      "extracted_text_sha256": "ed166f1a01ca3d4b051cd99c62b69250bacf1fab5dadd23c4a5c9a02ec3d0f52",
+      "question_count": 20,
+      "evidence_count": 26,
+      "artifact_sha256": {
+        "extracted_text": "c0e85d2657dd11b2612e2dac1fcb7b46ddcbd07684d018acbb4d033ca6c187ab",
+        "question_dataset": "c4bb8cad504be003475ee4ba0b10cfadfb4f7f1279cf664c42ce7934958c4001",
+        "fixed_size_chunks": "2140bfe8a30199878a3b9fe13fe2c3cce715c0de10370e4f4b78c6f919f267f2",
+        "fixed_size_evidence_mapping": "6aa21dd9b4906d788745ebfc00853a4e86917d0def2380cf2ee16217c7c0835b",
+        "recursive_chunks": "c3a3d1e7907d4dfed5f16225341e0b8ec6823595a14756a73184a8e74475de1c",
+        "recursive_evidence_mapping": "78a6430c4ddbb2d995022f20c9e96a5cc110ad6c3ba8d721513811e86d513966",
+        "semantic_chunks": "1e64282797dfd1a6f7d493a658d53f47711e0b5aa9d8d4a4129236d066465a2c",
+        "semantic_evidence_mapping": "af85597a3316f1d945da8283e0d4f101bfcbf57b51344f3cab8d9b67c4a1ea94",
+        "structure_chunks": "8aa3afe8a374665a39a735813c70ccebc04e1b05698f8c3bd5a48901685672fb",
+        "structure_evidence_mapping": "3374b32308d4cd9f986c9555caa2b12fc9ee6fbaa76536c3aed7a101cd0ff589",
+        "logical_unit_chunks": "97625ed9cad44e14526d4a063fbc41c01e05a4de38d2b7d431adeccd163a6dcc",
+        "logical_unit_evidence_mapping": "623de72f178e9e2a4fe91514b66993f049b8adaeb8a42fbc6154865afc7fb3b7",
+        "source_manifest": "684b87f61ff8192e46a9097c939ae9b8492b33f3b4c05dcbf810810ad45bcac2"
+      }
+    },
+    "information_security": {
+      "source_pdf": "IS Lab Manual.pdf",
+      "source_pdf_sha256": "b88aa1819ca7726ec5e79fa823bd2d36b7a24cb58494027bf71be6b573d05bec",
+      "extracted_text_sha256": "d6b3a928b2d9c7fbfefc6b3e8860f7212601208ff67ea4250cfd2fd5c145d3ff",
+      "question_count": 20,
+      "evidence_count": 24,
+      "artifact_sha256": {
+        "extracted_text": "587af537147843abfccff72db3de36242a201078e6e99d8b5b38bddf6c85fb16",
+        "question_dataset": "e6cac22ebdebaef9b8e64a5d9d03774b9acff04d52855b7f60068029ed80d34b",
+        "fixed_size_chunks": "a0b089074f54d95227f025ff5834fc966f0aff3f6731cc49eeb7f4639d961f30",
+        "fixed_size_evidence_mapping": "acec107271aca7236f93f0be056efb27fed24345b4a0dc199c20a180d07eb7e9",
+        "recursive_chunks": "e18a3e618fde433b59a39261679c91c66f83782323ae9f198bcb66eeb99119c0",
+        "recursive_evidence_mapping": "d0fe07f0417e49560db1ad4d8b06cd49ee81317a9366596144670253a42a75ac",
+        "semantic_chunks": "83fd483aabf34952fee66396e7e23fdba5525c7332373674be2ec293f73cc9c9",
+        "semantic_evidence_mapping": "e2ef67a3c1371950a1d077fef71fb748051e71fa1e889e24a27ee406a0066c2f",
+        "structure_chunks": "8d44ebde9b5bcd7678648d688b59080cfc4506e638e3c585d0aa0cec32700a65",
+        "structure_evidence_mapping": "575e97a87df43b6cc4ee4cbef6e96497c58ed34bf6be285a7f903e2e15ec30cd",
+        "logical_unit_chunks": "71dc558bbd21e81d010c8aa02bc99f860a92916699b3d0b5a4f69c8afbfa0290",
+        "logical_unit_evidence_mapping": "de3d05363a706b6edfc906d3cd969478ac797daf005ee6ef48d86315a9d896db",
+        "source_manifest": "ae76c4255a68c2fc2737811303fc550b837077b4ddeb83cddea158bef2153747"
+      }
+    },
+    "lica": {
+      "source_pdf": "LICA Lab Manual.pdf",
+      "source_pdf_sha256": "ae88cec77b0b2ebffcbd0c6a8865b26e5e13e3f85dacc3f1d4a48c79b3be5a68",
+      "extracted_text_sha256": "d31c003cbcbe81d7a7f120bd905f4b3708bbfeecfb61b239641ee9bb9b2d0cd1",
+      "question_count": 20,
+      "evidence_count": 20,
+      "artifact_sha256": {
+        "extracted_text": "deaaaa8dfed70c6bdb2efbfdeb42884276f94aa58461d377436e178b852459c6",
+        "question_dataset": "e1d211a40679dc1f947f0af35b0118cdbee542728711a3f6617b38a0442ea9ca",
+        "fixed_size_chunks": "4beb59b6809fead62ca69981d127aec5cf8e122ccd5efb7930b7d14117d21129",
+        "fixed_size_evidence_mapping": "b7d840fc1142a7eb54f82037bff00bdd4d077497e6cf9b59ae83c7865c4cc54c",
+        "recursive_chunks": "d187cddabff45e77dd5ef2c7f97a958946eefbf58dbd2711b105b380d0bb9e48",
+        "recursive_evidence_mapping": "fe6db7ed37ce40639ecb895903b273b43fc5f71ab8fcc08e3f48487bcc2bf70b",
+        "semantic_chunks": "4b7e8b4050d87b98142e1de8fb2bd09626126914817e664e172f99e32815c607",
+        "semantic_evidence_mapping": "9ae707c84d0bf82c40a85bd15888f96fafe81a06d53c37c854fec866234f9e57",
+        "structure_chunks": "8d54a99a0a51c4d3b08a4b233b462e3bb97d976eb7c454efe06eeff9a09a9685",
+        "structure_evidence_mapping": "ecb3a6c9f920bf37886a49ce733c180fb7e8abddcedb77b9f72b9c03c92bebd5",
+        "logical_unit_chunks": "2f2fd3445716777980b72d42884597efc1724e0f07c593be42e7a908194988e5",
+        "logical_unit_evidence_mapping": "f9793d88adb0757668e25bf6190c5f044f5d5665ebdcc3831a94f32e77de1243",
+        "source_manifest": "3b0a49a04f815d3377f6ddb929c1ecc8a7ad6f89f255e436edbe0baa982319e5"
+      }
+    },
+    "vlsi": {
+      "source_pdf": "VLSI Lab manual.pdf",
+      "source_pdf_sha256": "6287cc8faebbb7c1f82baf06a11148947423abd61d40bd20e870a1a72d760cdc",
+      "extracted_text_sha256": "d29fb0ce90b0703d327c4319c9ab0863bcdffcfba6df2af88ff618c1ec584de7",
+      "question_count": 20,
+      "evidence_count": 20,
+      "artifact_sha256": {
+        "extracted_text": "d05cbfa50428b6fb3521eb716b31d475e2e72a925236ac5c77b96c45ce2e10d5",
+        "question_dataset": "45c19157f0f9daff4e5718c1994b48addabc0e6a82d21f01138d7044d72cf966",
+        "fixed_size_chunks": "5414a64564488e24fd5309ed0d21e814af2eb75cfa6c52248e2a8b3d0231f2f5",
+        "fixed_size_evidence_mapping": "db6213cbe268a515162cfa0bc13c7e072315949ff8af8157bf585492e024be5d",
+        "recursive_chunks": "5a6e87a1252d658d2ee440007fef00184fb47462248e19c7b273f83951444ad9",
+        "recursive_evidence_mapping": "2bf56abba8a50bab00264dba85d0d26ac5cfe6b685e459b048645f6e54c18992",
+        "semantic_chunks": "c9d58c6738b058a94fa0324541eec496f90e15cf65f19f7ae5ac918c7b5160b3",
+        "semantic_evidence_mapping": "e712b2ddc0fc89a61de6804d2547000f869af525464e1bb836b76931ec768cfd",
+        "structure_chunks": "3bb9997d274649199b089da075632b4606d1d501492f686737cf46b40bebf489",
+        "structure_evidence_mapping": "d7bf698f2f5a876b4d1d16b5fb7371080750434b7d105e67d3064eb8bd565fbb",
+        "logical_unit_chunks": "b6467a0d8f9756a00e42adc45438a5baff3e5cc4d664d579e5cd216f62a9854a",
+        "logical_unit_evidence_mapping": "64ca97e5e3a7164b1d42a0b1f5199af71249e257a1e41c3499bac857718cde49",
+        "source_manifest": "ddc89de135af34dfc0714414b9c4a661bd5538daf208f4ee7a5ea63ff9ce02ec"
+      }
+    }
+  },
+  "runtime": {
+    "device": "cpu",
+    "model_load_seconds": 4.621645799998078
+  }
+}
